@@ -1,5 +1,6 @@
 import Collection from "../models/Collection.js";
 import Category from "../models/Category.js";
+import Product from "../models/Product.js";
 
 // CREATE COLLECTION
 export const createCollection = async (req, res) => {
@@ -162,13 +163,27 @@ export const updateCollection = async (req, res) => {
 // DELETE COLLECTION
 export const deleteCollection = async (req, res) => {
   try {
-    const collection = await Collection.findByIdAndDelete(req.params.id);
+    const collection = await Collection.findById(req.params.id);
 
     if (!collection) {
       return res.status(404).json({
         message: "Collection not found",
       });
     }
+
+    // Check linked products
+    const productCount = await Product.countDocuments({
+      collection: collection._id,
+    });
+
+    if (productCount > 0) {
+      return res.status(400).json({
+        message: "Cannot delete collection. Products are linked to it.",
+        linkedProducts: productCount,
+      });
+    }
+
+    await Collection.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
       message: "Collection deleted successfully",

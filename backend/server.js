@@ -1,5 +1,5 @@
 import express from "express";
-import dotenv from "dotenv";
+import "dotenv/config";
 import cors from "cors";
 import connectDB from "./config/db.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
@@ -9,8 +9,9 @@ import authRoutes from "./routes/authRoutes.js";
 import { protect, adminOnly } from "./middleware/authMiddleware.js";
 import wishlistRoutes from "./routes/wishlistRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
 
-dotenv.config();
 
 const app = express();
 
@@ -37,6 +38,8 @@ app.get("/api/auth/admin-test", protect, adminOnly, (req, res) => {
 });
 app.use("/api/wishlist", protect, wishlistRoutes);
 app.use("/api/cart", protect, cartRoutes);
+app.use("/api/uploads", protect, adminOnly, uploadRoutes);
+app.use("/api/orders", protect, orderRoutes);
 
 // Test route
 app.get("/", (req, res) => {

@@ -1,4 +1,6 @@
 import Category from "../models/Category.js";
+import Collection from "../models/Collection.js";
+import Product from "../models/Product.js";
 
 // CREATE CATEGORY
 export const createCategory = async (req, res) => {
@@ -105,8 +107,8 @@ export const updateCategory = async (req, res) => {
   }
 };
 
-// DELETE CATEGORY
-// DELETE CATEGORY
+
+ // DELETE CATEGORY
 export const deleteCategory = async (req, res) => {
   try {
     const category = await Category.findById(req.params.id);
