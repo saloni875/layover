@@ -69,7 +69,7 @@ const productSchema = new mongoose.Schema(
     collection: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Collection",
-      required: true,
+      default: null,
     },
 
     isActive: {

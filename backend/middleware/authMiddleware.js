@@ -34,19 +34,11 @@ export const protect = async (req, res, next) => {
 };
 
 export const adminOnly = (req, res, next) => {
-  const role = req.user?.role;
+    if (req.user?.role !== "admin") {
+        return res.status(403).json({
+            message: "Access denied. Admin only.",
+        });
+    }
 
-  console.log("ROLE VALUE:", JSON.stringify(role));
-  console.log("ROLE TYPE:", typeof role);
-  console.log("IS ADMIN:", role === "admin");
-
-  if (role === "admin") {
-    console.log("ADMIN ACCESS GRANTED");
-    return next();
-  }
-
-  return res.status(403).json({
-    message: "Access denied. Admin only.",
-    receivedRole: role,
-  });
+    next();
 };

@@ -29,7 +29,6 @@ export const createProduct = async (req, res) => {
       !description ||
       price === undefined ||
       !category ||
-      !collection ||
       !Array.isArray(images) ||
       images.length === 0
     ) {
@@ -89,20 +88,33 @@ export const createProduct = async (req, res) => {
     }
 
     // Check collection
-    const collectionExists = await Collection.findById(collection);
+    // Check collection only if provided
+    let collectionExists = null;
 
-    if (!collectionExists) {
-      return res.status(404).json({
-        message: "Collection not found",
-      });
+    if (collection) {
+      if (!mongoose.Types.ObjectId.isValid(collection)) {
+        return res.status(400).json({
+          message: "Invalid collection ID",
+        });
+      }
+
+      collectionExists = await Collection.findById(collection);
+
+      if (!collectionExists) {
+        return res.status(404).json({
+          message: "Collection not found",
+        });
+      }
+
+      // Ensure collection belongs to selected category
+      if (collectionExists.category.toString() !== category) {
+        return res.status(400).json({
+          message: "Selected collection does not belong to this category",
+        });
+      }
     }
 
-    // Ensure collection belongs to selected category
-    if (collectionExists.category.toString() !== category) {
-      return res.status(400).json({
-        message: "Selected collection does not belong to this category",
-      });
-    }
+  
 
     const product = await Product.create({
       name,
@@ -116,7 +128,7 @@ export const createProduct = async (req, res) => {
       colors,
       stock,
       category,
-      collection,
+      collection: collection || null, // Allow null for collection if not provided
     });
 
     res.status(201).json({
@@ -293,25 +305,58 @@ export const updateProduct = async (req, res) => {
     }
 
     const finalCategory = updates.category ?? product.category;
-    const finalCollection = updates.collection ?? product.collection;
+
+    // Allow collection to be cleared by sending null or ""
+    const finalCollection = Object.prototype.hasOwnProperty.call(
+      updates,
+      "collection"
+    )
+      ? updates.collection || null
+      : product.collection || null;
+
+    // Validate category
+    if (!mongoose.Types.ObjectId.isValid(finalCategory)) {
+      return res.status(400).json({
+        message: "Invalid category ID",
+      });
+    }
 
     const categoryExists = await Category.findById(finalCategory);
-    const collectionExists = await Collection.findById(finalCollection);
 
-    if (!categoryExists || !collectionExists) {
+    if (!categoryExists) {
       return res.status(404).json({
-        message: "Category or collection not found",
+        message: "Category not found",
       });
     }
 
-    if (
-      collectionExists.category.toString() !==
-      finalCategory.toString()
-    ) {
-      return res.status(400).json({
-        message: "Selected collection does not belong to this category",
-      });
+    // Validate collection only when provided
+    if (finalCollection) {
+      if (!mongoose.Types.ObjectId.isValid(finalCollection)) {
+        return res.status(400).json({
+          message: "Invalid collection ID",
+        });
+      }
+
+      const collectionExists = await Collection.findById(finalCollection);
+
+      if (!collectionExists) {
+        return res.status(404).json({
+          message: "Collection not found",
+        });
+      }
+
+      if (
+        collectionExists.category.toString() !==
+        finalCategory.toString()
+      ) {
+        return res.status(400).json({
+          message: "Selected collection does not belong to this category",
+        });
+      }
     }
+
+    // Save normalized collection value
+    updates.collection = finalCollection;
 
     Object.assign(product, updates);
 

@@ -25,7 +25,7 @@ export const signup = async (req, res) => {
 
     if (existingUser) {
       return res.status(409).json({
-        message: "Email already registered",
+        message: "Email already registered. Please log in.",
       });
     }
 
@@ -37,8 +37,18 @@ export const signup = async (req, res) => {
       password: hashedPassword,
     });
 
+    const token = jwt.sign(
+      {
+        id: user._id,
+        role: user.role,
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
     res.status(201).json({
       message: "Account created successfully",
+      token,
       user: {
         id: user._id,
         name: user.name,
