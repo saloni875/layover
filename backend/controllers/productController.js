@@ -3,6 +3,7 @@ import Product from "../models/Product.js";
 import Category from "../models/Category.js";
 import Collection from "../models/Collection.js";
 import mongoose from "mongoose";
+import cloudinary from "../config/cloudinary.js";
 
 // CREATE PRODUCT
 export const createProduct = async (req, res) => {
@@ -16,6 +17,7 @@ export const createProduct = async (req, res) => {
       discountType,
       discountValue,
       images,
+      imagePublicIds,
       colors,
       stock,
       category,
@@ -125,6 +127,7 @@ export const createProduct = async (req, res) => {
       discountType: type,
       discountValue: value,
       images,
+      imagePublicIds: imagePublicIds || [],
       colors,
       stock,
       category,
@@ -384,14 +387,10 @@ export const updateProduct = async (req, res) => {
   }
 };
 
-// DELETE PRODUCT (SOFT DELETE)
+// PERMANENTLY DELETE PRODUCT
 export const deleteProduct = async (req, res) => {
   try {
-    const product = await Product.findByIdAndUpdate(
-      req.params.id,
-      { isActive: false },
-      { new: true }
-    );
+    const product = await Product.findById(req.params.id);
 
     if (!product) {
       return res.status(404).json({
@@ -399,13 +398,36 @@ export const deleteProduct = async (req, res) => {
       });
     }
 
+    // Delete images from Cloudinary
+    const imageResults = await Promise.all(
+      (product.imagePublicIds || []).map((publicId) =>
+        cloudinary.uploader.destroy(publicId, {
+          resource_type: "image",
+        })
+      )
+    );
+
+    const failedImages = imageResults.filter(
+      (result) => !["ok", "not found"].includes(result.result)
+    );
+
+    if (failedImages.length > 0) {
+      return res.status(500).json({
+        message: "Some product images could not be deleted. Product was not removed.",
+      });
+    }
+
+    // Permanently delete from MongoDB
+    await Product.findByIdAndDelete(req.params.id);
+
     res.status(200).json({
-      message: "Product removed successfully",
+      message: "Product and its images permanently deleted",
     });
 
   } catch (error) {
-    res.status(400).json({
-      message: "Invalid product ID",
+    res.status(500).json({
+      message: "Failed to delete product",
+      error: error.message,
     });
   }
 };

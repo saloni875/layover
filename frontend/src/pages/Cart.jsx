@@ -1,16 +1,80 @@
+import { useEffect, useState } from "react";
 import CartItem from "../components/CartItem";
 import { ShoppingCart, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import api from "../api";
+import useCartStore from "../store/cartStore";
 
-function Cart({ cartItems = [], removeFromCart }) {
+function Cart() {
     const navigate = useNavigate();
 
-    const subtotal = cartItems.reduce((total, item) => {
-        const price = Number(item.sellingPrice ?? item.price ?? 0);
-        const quantity = Number(item.quantity || 1);
+    const cartItems = useCartStore((state) => state.cartItems);
+    const setCartItems = useCartStore((state) => state.setCartItems);
+    const removeFromCart = useCartStore((state) => state.removeFromCart);
 
-        return total + price * quantity;
+    const [loading, setLoading] = useState(true);
+
+    const fetchCart = async () => {
+        try {
+            const response = await api.get("/cart/");
+
+            const databaseItems = (response.data.items || []).map((item) => ({
+                ...item.product,
+                id: item.product._id,
+                quantity: item.quantity,
+                selectedColor: item.selectedColor,
+            }));
+
+            setCartItems(databaseItems);
+        } catch (error) {
+            console.error("Fetch cart error:", error);
+            alert(
+                error.response?.data?.message ||
+                "Failed to load cart."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchCart();
+    }, []);
+
+    const handleRemove = async (productId, selectedColor) => {
+        try {
+            await api.delete(`/cart/${productId}`, {
+                data: {
+                    selectedColor: selectedColor || "",
+                },
+            });
+
+            removeFromCart(productId, selectedColor);
+        } catch (error) {
+            console.error("Remove cart item error:", error);
+
+            alert(
+                error.response?.data?.message ||
+                "Failed to remove product."
+            );
+        }
+    };
+
+    const subtotal = cartItems.reduce((total, item) => {
+        const price = Number(
+            item.sellingPrice ?? item.price ?? 0
+        );
+
+        return total + price * Number(item.quantity || 1);
     }, 0);
+
+    if (loading) {
+        return (
+            <div className="min-h-[75vh] flex items-center justify-center">
+                <p className="text-pink-600">Loading your cart...</p>
+            </div>
+        );
+    }
 
     if (cartItems.length === 0) {
         return (
@@ -50,6 +114,7 @@ function Cart({ cartItems = [], removeFromCart }) {
                     <h1 className="text-3xl font-semibold text-gray-800 font-['Playfair_Display']">
                         Shopping Cart
                     </h1>
+
                     <p className="text-sm text-gray-500 mt-2">
                         {cartItems.length} {cartItems.length === 1 ? "item" : "items"} in your cart
                     </p>
@@ -57,18 +122,16 @@ function Cart({ cartItems = [], removeFromCart }) {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                    {/* CART ITEMS */}
                     <div className="lg:col-span-2 space-y-4">
                         {cartItems.map((item) => (
                             <CartItem
                                 key={`${item._id || item.id}-${item.selectedColor || ""}`}
                                 item={item}
-                                removeFromCart={removeFromCart}
+                                removeFromCart={handleRemove}
                             />
                         ))}
                     </div>
 
-                    {/* ORDER SUMMARY */}
                     <div className="h-fit border border-pink-100 rounded-2xl bg-white p-6 shadow-sm">
                         <h2 className="text-xl font-semibold text-gray-800 font-['Playfair_Display'] mb-5">
                             Order Summary
@@ -91,6 +154,7 @@ function Cart({ cartItems = [], removeFromCart }) {
                                 <span className="font-semibold text-gray-800">
                                     Total
                                 </span>
+
                                 <span className="text-xl font-bold text-pink-600">
                                     ₹{subtotal.toFixed(2)}
                                 </span>
@@ -98,11 +162,7 @@ function Cart({ cartItems = [], removeFromCart }) {
                         </div>
 
                         <button
-                            onClick={() =>
-                                navigate("/checkout", {
-                                    state: { items: cartItems }
-                                })
-                            }
+                            onClick={() => navigate("/checkout")}
                             className="w-full mt-6 flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600 text-white py-3.5 rounded-full font-semibold transition"
                         >
                             Proceed to Checkout

@@ -49,6 +49,11 @@ const productSchema = new mongoose.Schema(
       required: true,
     },
 
+    imagePublicIds: {
+      type: [String],
+      default: [],
+    },
+
     colors: {
       type: [String],
       default: [],

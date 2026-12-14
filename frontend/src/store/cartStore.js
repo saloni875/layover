@@ -6,20 +6,22 @@ const useCartStore = create(
         (set) => ({
             cartItems: [],
 
+            setCartItems: (items) => set({ cartItems: items }),
+
             addToCart: (product, selectedColor) => {
-                const productId = product._id || product.id;
+                const productId = String(product._id || product.id);
 
                 set((state) => {
                     const existingItem = state.cartItems.find(
                         (item) =>
-                            (item._id || item.id) === productId &&
+                            String(item._id || item.id) === productId &&
                             item.selectedColor === selectedColor
                     );
 
                     if (existingItem) {
                         return {
                             cartItems: state.cartItems.map((item) =>
-                                (item._id || item.id) === productId &&
+                                String(item._id || item.id) === productId &&
                                 item.selectedColor === selectedColor
                                     ? {
                                         ...item,
@@ -49,7 +51,7 @@ const useCartStore = create(
                     cartItems: state.cartItems.filter(
                         (item) =>
                             !(
-                                (item._id || item.id) === id &&
+                                String(item._id || item.id) === String(id) &&
                                 item.selectedColor === selectedColor
                             )
                     ),

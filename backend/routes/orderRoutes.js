@@ -7,8 +7,10 @@ import {
   updatePaymentStatus,
   updateOrderStatus,
   getPaymentDetails,
+  submitPaymentProof,
   requestOrderCancellation,
-  reviewCancellationRequest
+  reviewCancellationRequest,
+
 } from "../controllers/orderController-temp.js";
 
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
@@ -19,6 +21,13 @@ const router = express.Router();
 router.post("/", protect, createOrder);
 
 router.get("/payment-details", getPaymentDetails);
+
+// Customer submits payment screenshot and optional transaction ID
+router.patch(
+  "/:id/payment-proof",
+  protect,
+  submitPaymentProof
+);
 
 // Customer views their orders
 router.get("/my-orders", protect, getMyOrders);

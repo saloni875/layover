@@ -11,6 +11,8 @@ import {
     ChartNoAxesCombined,
 } from "lucide-react";
 import CreateProduct from "../components/admin/CreateProduct";
+import ManageProducts from "../components/admin/ManageProducts";
+import ManageOrders from "../components/admin/ManageOrders";
 
 const tabs = [
     { id: "create-product", label: "Create Product", icon: PlusCircle },
@@ -65,15 +67,13 @@ function AdminDashboard() {
 
                     {/* Active section */}
                     <main className="h-auto min-h-[600px] max-h-none overflow-visible rounded-xl bg-white p-5 shadow-sm md:p-8">
-                        {/* <h2 className="mb-4 text-xl font-semibold text-gray-800">
-                            {activeSection.label}
-                        </h2> */}
+                      
 
                         {activeTab === "create-product" && <CreateProduct />}
+                        {activeTab === "products" && <ManageProducts />}
+                        {activeTab === "orders" && <ManageOrders />}
 
-                        {/* <div className="text-sm text-gray-500">
-                            {activeSection.label} section will be implemented here.
-                        </div> */}
+                        
                     </main>
 
                 </div>

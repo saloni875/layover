@@ -14,10 +14,11 @@ import CategoryProduct from "./pages/CategoryProduct";
 import CategoryPage from "./pages/CatrgoryPage";
 import ProductDetails from "./pages/ProductDetails";
 import Checkout from "./pages/Checkout";
-
+import Payment from "./pages/Payment";
 import useAuthStore from "./store/authStore";
 import AdminDashboard from "./pages/AdminDashboard";
 import useCartStore from "./store/cartStore";
+import api from "./api";
 
 // Protect customer-only pages
 function ProtectedRoute({ children }) {
@@ -107,46 +108,8 @@ function App() {
     checkAuth();
   }, [checkAuth]);
 
-  // const addToCart = (product, selectedColor) => {
 
-  //   if (!isAuthenticated) {
-  //     navigate("/login", {
-  //       state: { from: location }
-  //     });
-  //     return;
-  //   }
-
-  //   const existingItem = cartItems.find(
-  //     (item) => item.id === product.id &&
-  //       item.selectedColor === selectedColor
-  //   );
-
-  //   if (existingItem) {
-  //     setCartItems((prev) =>
-  //       prev.map((item) =>
-  //         item.id === product.id &&
-  //           item.selectedColor === selectedColor
-  //           ? { ...item, quantity: item.quantity + 1 }
-  //           : item
-  //       )
-  //     );
-  //   } else {
-  //     setCartItems((prev) => [
-  //       ...prev,
-  //       { ...product, quantity: 1, selectedColor }
-  //     ]);
-  //   }
-  // };
-
-  // const removeFromCart = (id, selectedColor) => {
-  //   setCartItems((prev) =>
-  //     prev.filter(
-  //       (item) => !(item.id === id && item.selectedColor === selectedColor)
-  //     )
-  //   );
-  // };
-
-  const addToCart = (product, selectedColor) => {
+  const addToCart = async (product, selectedColor) => {
     if (!isAuthenticated) {
       navigate("/login", {
         state: { from: location },
@@ -154,7 +117,23 @@ function App() {
       return;
     }
 
-    storeAddToCart(product, selectedColor);
+    try {
+      await api.post("/cart/add", {
+        productId: product._id || product.id,
+        quantity: 1,
+        selectedColor: selectedColor || "",
+      });
+
+      storeAddToCart(product, selectedColor || "");
+
+    } catch (error) {
+      console.error("Add to cart error:", error);
+
+      alert(
+        error.response?.data?.message ||
+        "Failed to add product to cart."
+      );
+    }
   };
 
   const toggleWishlist = (product) => {
@@ -257,6 +236,15 @@ function App() {
           element={
             <ProtectedRoute>
               <Checkout />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/payment/:id"
+          element={
+            <ProtectedRoute>
+              <Payment />
             </ProtectedRoute>
           }
         />

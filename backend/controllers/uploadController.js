@@ -68,3 +68,49 @@ export const uploadImages = async (req, res) => {
     });
   }
 };
+
+export const uploadPaymentScreenshot = async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({
+                message: "Please select a payment screenshot.",
+            });
+        }
+
+        const metadata = await sharp(req.file.buffer).metadata();
+
+        if (!["jpeg", "png", "webp"].includes(metadata.format)) {
+            return res.status(400).json({
+                message: "Only JPG, PNG or WebP images are allowed.",
+            });
+        }
+
+        const result = await new Promise((resolve, reject) => {
+            const stream = cloudinary.uploader.upload_stream(
+                {
+                    folder: "shopwithsamy/payment-screenshots",
+                    resource_type: "image",
+                },
+                (error, result) => {
+                    if (error) reject(error);
+                    else resolve(result);
+                }
+            );
+
+            Readable.from(req.file.buffer).pipe(stream);
+        });
+
+        return res.status(200).json({
+            message: "Payment screenshot uploaded successfully.",
+            url: result.secure_url,
+            publicId: result.public_id,
+        });
+
+    } catch (error) {
+        console.error("Payment screenshot upload error:", error);
+
+        return res.status(500).json({
+            message: "Payment screenshot upload failed.",
+        });
+    }
+};

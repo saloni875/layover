@@ -2,11 +2,12 @@ import Order from "../models/Order.js";
 import Cart from "../models/Cart.js";
 import Product from "../models/Product.js";
 import paymentConfig from "../config/paymentConfig.js";
+import mongoose from "mongoose";
 
 // CREATE ORDER
 export const createOrder = async (req, res) => {
   try {
-    const { shippingAddress } = req.body;
+    const { shippingAddress, buyNow } = req.body;
 
     // Validate shipping address
     const requiredFields = [
@@ -18,8 +19,6 @@ export const createOrder = async (req, res) => {
       "city",
       "state",
     ];
-
-
 
     if (
       !shippingAddress ||
@@ -34,22 +33,52 @@ export const createOrder = async (req, res) => {
       });
     }
 
-    // Get customer's cart
-    const cart = await Cart.findOne({
-      user: req.user._id,
-    });
+    let cart = null;
+    let sourceItems = [];
 
-    if (!cart || cart.items.length === 0) {
-      return res.status(400).json({
-        message: "Your cart is empty",
+    // BUY NOW: Use only the selected product
+    if (buyNow) {
+      const { productId, quantity = 1, selectedColor = "" } = buyNow;
+
+      if (!mongoose.isValidObjectId(productId)) {
+        return res.status(400).json({
+          message: "Invalid product",
+        });
+      }
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        return res.status(400).json({
+          message: "Invalid product quantity",
+        });
+      }
+
+      sourceItems = [{
+        product: productId,
+        quantity,
+        selectedColor,
+      }];
+    }
+
+    // NORMAL CART CHECKOUT: Use customer's MongoDB cart
+    else {
+      cart = await Cart.findOne({
+        user: req.user._id,
       });
+
+      if (!cart || cart.items.length === 0) {
+        return res.status(400).json({
+          message: "Your cart is empty",
+        });
+      }
+
+      sourceItems = cart.items;
     }
 
     const orderItems = [];
     let totalAmount = 0;
 
     // Validate products and calculate total
-    for (const item of cart.items) {
+    for (const item of sourceItems) {
       const product = await Product.findOne({
         _id: item.product,
         isActive: true,
@@ -105,9 +134,11 @@ export const createOrder = async (req, res) => {
       status: "pending",
     });
 
-    // Clear cart after successful order creation
-    cart.items = [];
-    await cart.save();
+    // Clear cart ONLY for normal cart checkout
+    if (!buyNow && cart) {
+      cart.items = [];
+      await cart.save();
+    }
 
     return res.status(201).json({
       message: "Order placed successfully",
@@ -383,6 +414,81 @@ export const getPaymentDetails = (req, res) => {
     qrCodeUrl: paymentConfig.qrCodeUrl,
     receiverName: paymentConfig.receiverName,
   });
+};
+
+// CUSTOMER: SUBMIT PAYMENT PROOF
+export const submitPaymentProof = async (req, res) => {
+    try {
+        const { transactionId = "", paymentScreenshot } = req.body;
+
+        if (
+            typeof paymentScreenshot !== "string" ||
+            !paymentScreenshot.trim()
+        ) {
+            return res.status(400).json({
+                message: "Payment screenshot is required",
+            });
+        }
+
+        if (typeof transactionId !== "string") {
+            return res.status(400).json({
+                message: "Invalid transaction ID",
+            });
+        }
+
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({
+                message: "Invalid order ID",
+            });
+        }
+
+        const order = await Order.findOne({
+            _id: req.params.id,
+            user: req.user._id,
+        });
+
+        if (!order) {
+            return res.status(404).json({
+                message: "Order not found",
+            });
+        }
+
+        if (order.status === "cancelled") {
+            return res.status(400).json({
+                message: "Payment cannot be submitted for a cancelled order",
+            });
+        }
+
+        if (["paid", "refunded"].includes(order.paymentStatus)) {
+            return res.status(400).json({
+                message: "Payment has already been verified",
+            });
+        }
+
+        if (order.paymentStatus === "submitted") {
+            return res.status(400).json({
+                message: "Payment proof has already been submitted",
+            });
+        }
+
+        order.paymentScreenshot = paymentScreenshot.trim();
+        order.transactionId = transactionId.trim();
+        order.paymentStatus = "submitted";
+
+        await order.save();
+
+        return res.status(200).json({
+            message: "Payment proof submitted successfully",
+            order,
+        });
+
+    } catch (error) {
+        console.error("Submit payment proof error:", error);
+
+        return res.status(500).json({
+            message: "Failed to submit payment proof",
+        });
+    }
 };
 
 export const requestOrderCancellation = async (req, res) => {

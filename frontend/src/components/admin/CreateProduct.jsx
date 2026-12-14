@@ -126,9 +126,10 @@ function CreateProduct() {
                 imageFormData
             );
 
-            const uploadedImages = uploadResponse.data.images.map(
-                (image) => image.url
-            );
+            const uploadedImages = uploadResponse.data.images;
+
+            const imageUrls = uploadedImages.map((image) => image.url);
+            const imagePublicIds = uploadedImages.map((image) => image.publicId);
 
             // Prepare product data
             const productData = {
@@ -144,7 +145,8 @@ function CreateProduct() {
                     .split("\n")
                     .map((detail) => detail.trim())
                     .filter(Boolean),
-                images: uploadedImages,
+                images: imageUrls,
+                imagePublicIds,
                 collection: formData.collection || null,
             };
 

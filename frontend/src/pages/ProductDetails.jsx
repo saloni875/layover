@@ -73,18 +73,23 @@ function ProductDetails({ addToCart }) {
     };
 
     const handleBuyNow = () => {
-        navigate("/checkout", {
-            state: {
-                items: [
-                    {
-                        ...product,
-                        selectedColor,
-                        quantity: 1,
-                    },
-                ],
+    navigate("/checkout", {
+        state: {
+            buyNow: {
+                productId: product._id || product.id,
+                quantity: 1,
+                selectedColor: selectedColor || "",
             },
-        });
-    };
+            items: [
+                {
+                    ...product,
+                    selectedColor,
+                    quantity: 1,
+                },
+            ],
+        },
+    });
+};
 
     const toggleSection = (section) => {
         setOpenSection((current) =>
