@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../../api";
-import { Trash2, Package, Pencil, X } from "lucide-react";
+import { Trash2, Package, Pencil, X, Star } from "lucide-react";
 
 function ManageProducts() {
     const [products, setProducts] = useState([]);
@@ -93,6 +93,36 @@ function ManageProducts() {
             );
         } finally {
             setDeleting(false);
+        }
+    };
+
+    const handleFeaturedToggle = async (product) => {
+        try {
+            setError("");
+            setSuccess("");
+
+            const newFeaturedStatus = !product.isFeatured;
+
+            const response = await api.put(`/products/${product._id}`, {
+                isFeatured: newFeaturedStatus,
+            });
+
+            setProducts((prev) =>
+                prev.map((item) =>
+                    item._id === product._id
+                        ? response.data.product
+                        : item
+                )
+            );
+
+            setSuccess(
+                `${product.name} ${newFeaturedStatus ? "added to" : "removed from"} Featured Products.`
+            );
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Failed to update featured status."
+            );
         }
     };
 
@@ -223,7 +253,7 @@ function ManageProducts() {
             {products.length === 0 ? (
                 <div className="rounded-xl border border-pink-100 py-16 text-center">
                     <Package className="mx-auto mb-3 h-10 w-10 text-pink-300" />
-                    <p className="font-medium text-gray-700">
+                    <p className="font-medium font-bold text-pink-700">
                         No products found.
                     </p>
                 </div>
@@ -236,6 +266,7 @@ function ManageProducts() {
                                 <th className="px-4 py-4">Price</th>
                                 <th className="px-4 py-4">Category</th>
                                 <th className="px-4 py-4">Stock</th>
+                                <th className="px-4 py-4 text-center">Featured</th>
                                 <th className="px-4 py-4 text-center">Action</th>
                             </tr>
                         </thead>
@@ -276,6 +307,30 @@ function ManageProducts() {
                                     <td className="px-4 py-4 text-gray-600">
                                         {product.stock}
                                     </td>
+
+                                    <td className="px-4 py-4 text-center">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleFeaturedToggle(product)}
+                                            title={
+                                                product.isFeatured
+                                                    ? "Remove from Featured Products"
+                                                    : "Add to Featured Products"
+                                            }
+                                            className="rounded-full p-2 transition hover:bg-pink-50"
+                                        >
+                                            <Star
+                                                size={21}
+                                                fill={product.isFeatured ? "currentColor" : "none"}
+                                                className={
+                                                    product.isFeatured
+                                                        ? "text-pink-500"
+                                                        : "text-gray-400 hover:text-pink-500"
+                                                }
+                                            />
+                                        </button>
+                                    </td>
+
                                     <td className="px-4 py-4 text-gray-600">
                                         <div className="flex items-center justify-center gap-2">
                                             <button

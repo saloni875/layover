@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import {  useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import Navbar from './components/Navbar';
@@ -15,10 +15,13 @@ import CategoryPage from "./pages/CatrgoryPage";
 import ProductDetails from "./pages/ProductDetails";
 import Checkout from "./pages/Checkout";
 import Payment from "./pages/Payment";
+import MyOrders from "./pages/MyOrder";
+import Profile from "./pages/Profile";
 import useAuthStore from "./store/authStore";
 import AdminDashboard from "./pages/AdminDashboard";
 import useCartStore from "./store/cartStore";
 import api from "./api";
+import useWishlistStore from "./store/wishlistStore";
 
 // Protect customer-only pages
 function ProtectedRoute({ children }) {
@@ -90,7 +93,13 @@ function App() {
   const cartItems = useCartStore((state) => state.cartItems);
   const storeAddToCart = useCartStore((state) => state.addToCart);
   const removeFromCart = useCartStore((state) => state.removeFromCart);
-  const [wishlistItems, setWishlistItems] = useState([]);
+  const wishlistItems = useWishlistStore(
+    (state) => state.wishlistItems
+  );
+
+  const toggleWishlist = useWishlistStore(
+    (state) => state.toggleWishlist
+  );
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -136,30 +145,7 @@ function App() {
     }
   };
 
-  const toggleWishlist = (product) => {
 
-    if (!isAuthenticated) {
-      navigate("/login", {
-        state: { from: location }
-      });
-      return;
-    }
-
-
-    setWishlistItems((prevItems) => {
-      const alreadyExists = prevItems.some(
-        (item) => item.id === product.id
-      );
-
-      if (alreadyExists) {
-        return prevItems.filter(
-          (item) => item.id !== product.id
-        );
-      }
-
-      return [...prevItems, product];
-    });
-  };
 
   return (
     <>
@@ -174,7 +160,13 @@ function App() {
       <Routes>
 
         {/* Public pages */}
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={
+          <Home
+            wishlistItems={wishlistItems}
+            toggleWishlist={toggleWishlist}
+          />
+        }
+        />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/signup" element={<SignUp />} />
@@ -215,6 +207,24 @@ function App() {
                 cartItems={cartItems}
                 removeFromCart={removeFromCart}
               />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/my-orders"
+          element={
+            <ProtectedRoute>
+              <MyOrders />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
             </ProtectedRoute>
           }
         />

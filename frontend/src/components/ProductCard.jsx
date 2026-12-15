@@ -8,12 +8,12 @@ function ProductCard({ id, name, price, image, wishlistItems = [], toggleWishlis
         <>
 
 
-            <div className="  w-full  bg-white rounded-2xl  flex flex-col overflow-hidden p-2">
-                <div className="w-full aspect-square bg-pink-100 rounded-xl relative">
+            <div className="w-full h-full bg-white rounded-2xl flex flex-col overflow-hidden p-2">
+                <div className="w-full aspect-square shrink-0 bg-pink-100 rounded-xl relative overflow-hidden">
                     <img
                         src={image}
                         alt={name}
-                        className="w-full h-full rounded-xl object-cover"
+                        className="absolute inset-0 w-full h-full rounded-xl object-cover"
                     />
 
                     <button
@@ -29,7 +29,9 @@ function ProductCard({ id, name, price, image, wishlistItems = [], toggleWishlis
                     </button>
                 </div>
 
-                <p className="text-[1.2rem] sm:text-2xl font-bold text-center text-black-500 font-['Playfair_Display']">{name}</p>
+                <p className="text-[1.2rem] sm:text-2xl font-bold text-center text-black-500 font-['Playfair_Display'] min-h-[3.5rem] flex items-center justify-center">
+                    {name}
+                </p>
                 <p className="text-[1rem] font-bold text-center text-pink-500 font-['Playfair_Display']">{price.toFixed(2)}</p>
 
                 <div className="flex flex-col gap-2 mt-3">

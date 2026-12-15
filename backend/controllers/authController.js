@@ -53,6 +53,7 @@ export const signup = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        phone: user.phone || "",
         role: user.role,
       },
     });
@@ -112,6 +113,7 @@ export const login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        phone: user.phone || "",
         role: user.role,
       },
     });
@@ -121,4 +123,65 @@ export const login = async (req, res) => {
       error: error.message,
     });
   }
+};
+
+// Get logged-in user's profile
+export const getProfile = async (req, res) => {
+    try {
+        return res.status(200).json({
+            user: {
+                id: req.user._id,
+                name: req.user.name,
+                email: req.user.email,
+                phone: req.user.phone || "",
+                role: req.user.role,
+            },
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to fetch profile",
+        });
+    }
+};
+
+// Update logged-in user's profile
+export const updateProfile = async (req, res) => {
+    try {
+        const { name, phone } = req.body;
+
+        if (typeof name !== "string" || !name.trim()) {
+            return res.status(400).json({
+                message: "Name is required",
+            });
+        }
+
+        if (phone !== undefined && typeof phone !== "string") {
+            return res.status(400).json({
+                message: "Invalid phone number",
+            });
+        }
+
+        req.user.name = name.trim();
+
+        if (phone !== undefined) {
+            req.user.phone = phone.trim();
+        }
+
+        await req.user.save();
+
+        return res.status(200).json({
+            message: "Profile updated successfully",
+            user: {
+                id: req.user._id,
+                name: req.user.name,
+                email: req.user.email,
+                phone: req.user.phone || "",
+                role: req.user.role,
+            },
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to update profile",
+        });
+    }
 };

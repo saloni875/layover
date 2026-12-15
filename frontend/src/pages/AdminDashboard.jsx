@@ -13,6 +13,9 @@ import {
 import CreateProduct from "../components/admin/CreateProduct";
 import ManageProducts from "../components/admin/ManageProducts";
 import ManageOrders from "../components/admin/ManageOrders";
+import ManageCustomers from "../components/admin/ManageCustomers";
+import ManageBanner from "../components/admin/ManageBanner";
+import Analytics from "../components/admin/Analytics";
 
 const tabs = [
     { id: "create-product", label: "Create Product", icon: PlusCircle },
@@ -72,8 +75,9 @@ function AdminDashboard() {
                         {activeTab === "create-product" && <CreateProduct />}
                         {activeTab === "products" && <ManageProducts />}
                         {activeTab === "orders" && <ManageOrders />}
-
-                        
+                        {activeTab === "customers" && <ManageCustomers />}
+                        {activeTab === "banner" && <ManageBanner />}  
+                        {activeTab === "analytics" && <Analytics />}
                     </main>
 
                 </div>

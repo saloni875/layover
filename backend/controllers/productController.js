@@ -22,6 +22,7 @@ export const createProduct = async (req, res) => {
       stock,
       category,
       collection,
+      isFeatured,
     } = req.body;
 
     // Check required fields
@@ -132,6 +133,7 @@ export const createProduct = async (req, res) => {
       stock,
       category,
       collection: collection || null, // Allow null for collection if not provided
+      isFeatured:isFeatured === true || isFeatured || "ture",
     });
 
     res.status(201).json({
@@ -240,6 +242,7 @@ export const updateProduct = async (req, res) => {
       "category",
       "collection",
       "isActive",
+      "isFeatured",
     ];
 
     const updates = {};
@@ -427,6 +430,29 @@ export const deleteProduct = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Failed to delete product",
+      error: error.message,
+    });
+  }
+};
+
+// GET FEATURED PRODUCTS
+export const getFeaturedProducts = async (req, res) => {
+  try {
+    const products = await Product.find({
+      isActive: true,
+      isFeatured: true,
+    })
+      .populate("category", "name slug")
+      .populate("collection", "name slug")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      count: products.length,
+      products,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch featured products",
       error: error.message,
     });
   }

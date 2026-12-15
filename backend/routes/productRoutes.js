@@ -6,6 +6,7 @@ import {
   getProductById,
   updateProduct,
   deleteProduct,
+  getFeaturedProducts,
 } from "../controllers/productController.js";
 
 import {
@@ -17,6 +18,7 @@ const router = express.Router();
 
 // Public routes
 router.get("/", getProducts);
+router.get("/featured", getFeaturedProducts);
 router.get("/:id", getProductById);
 
 // Admin-only routes

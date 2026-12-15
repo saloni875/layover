@@ -4,15 +4,18 @@ import Hero from "../components/Hero";
 import LitteleThings from "../components/LittleThings";
 import OfferBanner from "../components/OfferBanner";
 import Review from "../components/Review";
+import AnnouncementBar from "../components/AnnouncementBar";
+import FeaturedProducts from "../components/FeaturedProducts";
 
 
-
-function Home() {
+function Home({ wishlistItems = [], toggleWishlist }) {
 
 
     return (
         <>
-        <div className="home-container flex flex-col items-center justify-center bg-pink-00 mt-20">
+        
+        <AnnouncementBar/>
+        <div className="home-container flex flex-col items-center justify-center bg-pink-00 mt-2">
             <p className="text-2xl font-bold text-center mt-4 text-pink-400 mt-4" style={{ fontFamily: "Dancing Script, cursive" }}>Cute little things, made with love.</p>
             <h1 className="text-4xl font-bold text-center font-['Playfair_Display']">Welcome to ShopWithSamy</h1>
 
@@ -24,6 +27,8 @@ function Home() {
             <OfferBanner/>
 
             <Category />
+
+            <FeaturedProducts wishlistItems={wishlistItems} toggleWishlist={toggleWishlist} />
 
             <LitteleThings/>
 

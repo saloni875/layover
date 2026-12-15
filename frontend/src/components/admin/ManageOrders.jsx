@@ -5,6 +5,8 @@ function ManageOrders() {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [actionError, setActionError] = useState("");
+    const [actionLoading, setActionLoading] = useState("");
 
     const fetchOrders = async () => {
         try {
@@ -25,6 +27,53 @@ function ManageOrders() {
     useEffect(() => {
         fetchOrders();
     }, []);
+
+    const handlePaymentDecision = async (orderId, paymentStatus) => {
+        const message =
+            paymentStatus === "paid"
+                ? "Verify this payment?"
+                : "Reject this payment?";
+
+        if (!window.confirm(message)) return;
+
+        try {
+            setActionLoading(orderId);
+            setActionError("");
+
+            await api.patch(`/orders/admin/${orderId}/payment`, {
+                paymentStatus,
+            });
+
+            await fetchOrders();
+        } catch (error) {
+            setActionError(
+                error.response?.data?.message ||
+                "Failed to update payment status"
+            );
+        } finally {
+            setActionLoading("");
+        }
+    };
+
+    const handleOrderStatus = async (orderId, status) => {
+        try {
+            setActionLoading(orderId);
+            setActionError("");
+
+            await api.patch(`/orders/admin/${orderId}/status`, {
+                status,
+            });
+
+            await fetchOrders();
+        } catch (error) {
+            setActionError(
+                error.response?.data?.message ||
+                "Failed to update order status"
+            );
+        } finally {
+            setActionLoading("");
+        }
+    };
 
     if (loading) {
         return <p className="text-center py-10">Loading orders...</p>;
@@ -59,6 +108,12 @@ function ManageOrders() {
                 </button>
             </div>
 
+            {actionError && (
+                <p className="text-red-500 bg-red-50 p-3 rounded-lg mb-4">
+                    {actionError}
+                </p>
+            )}
+
             {orders.length === 0 ? (
                 <p className="text-center text-gray-500 py-12">
                     No orders found.
@@ -82,7 +137,10 @@ function ManageOrders() {
 
                                 <div className="text-sm">
                                     <p>
-                                        Payment: <strong>{order.paymentStatus}</strong>
+                                        Payment:{" "}
+                                        <strong className="text-pink-600">
+                                            {order.paymentStatus}
+                                        </strong>
                                     </p>
                                     <p>
                                         Order: <strong>{order.status}</strong>
@@ -144,6 +202,108 @@ function ManageOrders() {
                                 <span>Total</span>
                                 <span>₹{order.totalAmount}</span>
                             </div>
+
+                            {/* PAYMENT VERIFICATION */}
+                            <div className="border-t mt-4 pt-4">
+                                <h4 className="font-semibold text-pink-600 mb-3">
+                                    Payment Verification
+                                </h4>
+
+                                {order.paymentScreenshot ? (
+                                    <a
+                                        href={order.paymentScreenshot}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-block text-sm text-pink-600 underline mb-3"
+                                    >
+                                        View Payment Screenshot
+                                    </a>
+                                ) : (
+                                    <p className="text-sm text-gray-500 mb-3">
+                                        No payment screenshot submitted.
+                                    </p>
+                                )}
+
+                                {order.transactionId && (
+                                    <p className="text-sm text-gray-600 mb-3">
+                                        Transaction ID: {order.transactionId}
+                                    </p>
+                                )}
+
+                                {order.paymentStatus === "submitted" && (
+                                    <div className="flex flex-wrap gap-3">
+                                        <button
+                                            disabled={actionLoading === order._id}
+                                            onClick={() =>
+                                                handlePaymentDecision(
+                                                    order._id,
+                                                    "paid"
+                                                )
+                                            }
+                                            className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm disabled:opacity-50"
+                                        >
+                                            Verify Payment
+                                        </button>
+
+                                        <button
+                                            disabled={actionLoading === order._id}
+                                            onClick={() =>
+                                                handlePaymentDecision(
+                                                    order._id,
+                                                    "failed"
+                                                )
+                                            }
+                                            className="bg-red-500 text-white px-4 py-2 rounded-lg text-sm disabled:opacity-50"
+                                        >
+                                            Reject Payment
+                                        </button>
+                                    </div>
+                                )}
+
+                                {order.paymentStatus === "paid" && (
+                                    <p className="text-sm text-green-600 font-medium">
+                                        Payment verified.
+                                    </p>
+                                )}
+                            </div>
+
+                            {/* ORDER STATUS */}
+                            {order.paymentStatus === "paid" &&
+                                !["delivered", "cancelled"].includes(order.status) && (
+                                    <div className="border-t mt-4 pt-4">
+                                        <label className="block text-sm font-semibold mb-2">
+                                            Update Order Status
+                                        </label>
+
+                                        <select
+                                            value={order.status}
+                                            disabled={actionLoading === order._id}
+                                            onChange={(e) =>
+                                                handleOrderStatus(
+                                                    order._id,
+                                                    e.target.value
+                                                )
+                                            }
+                                            className="border border-pink-200 rounded-lg p-2 w-full sm:w-64"
+                                        >
+                                            <option value="pending" disabled>
+                                                Pending
+                                            </option>
+                                            <option value="confirmed">
+                                                Confirmed
+                                            </option>
+                                            <option value="processing">
+                                                Processing
+                                            </option>
+                                            <option value="shipped">
+                                                Shipped
+                                            </option>
+                                            <option value="delivered">
+                                                Delivered
+                                            </option>
+                                        </select>
+                                    </div>
+                                )}
                         </div>
                     ))}
                 </div>

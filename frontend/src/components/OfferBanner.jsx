@@ -1,45 +1,47 @@
-function OfferBanner (){
+import { useEffect, useState } from "react";
+import api from "../api";
 
+function OfferBanner() {
+    const [offerText, setOfferText] = useState("");
+    const [enabled, setEnabled] = useState(false);
+    const [loading, setLoading] = useState(true);
 
-    return(
-        <div className="w-full overflow-hidden bg-pink-600 py-3 mt-6 text-white">
-            <div className="flex w-max animate-marquee">
-                
-                <span className="mx-8 whitespace-nowrap">
-                    🤍 Free shipping on orders above ₹599 🤍
-                </span>
+    useEffect(() => {
+        const fetchOffer = async () => {
+            try {
+                const response = await api.get("/banners");
 
-                <span className="mx-8 whitespace-nowrap">
-                    🤍 Free shipping on orders above ₹599 🤍
-                </span>
+                setOfferText(response.data.offerText || "");
+                setEnabled(response.data.offerEnabled);
+            } catch (error) {
+                console.error("Failed to load offer banner:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-                <span className="mx-8 whitespace-nowrap">
-                    🤍 Free shipping on orders above ₹599 🤍
-                </span>
+        fetchOffer();
+    }, []);
 
-                <span className="mx-8 whitespace-nowrap">
-                    🤍 Free shipping on orders above ₹599 🤍
-                </span>
+    if (loading || !enabled || !offerText.trim()) {
+        return null;
+    }
 
-                
-                <span className="mx-8 whitespace-nowrap">
-                    🤍 Free shipping on orders above ₹599 🤍
-                </span>
+    return (
+        <div className="mt-6 w-full overflow-hidden bg-pink-600 py-3 text-white">
+            <div className="flex w-max animate-marquee ">
 
-                <span className="mx-8 whitespace-nowrap">
-                    🤍 Free shipping on orders above ₹599 🤍
-                </span>
-
-                <span className="mx-8 whitespace-nowrap">
-                    🤍 Free shipping on orders above ₹599 🤍
-                </span>
-                
-
-                
+                {Array.from({ length: 7 }).map((_, index) => (
+                    <span
+                        key={index}
+                        className="mx-8 whitespace-nowrap"
+                    >
+                        🤍 {offerText} 🤍
+                    </span>
+                ))}
 
             </div>
         </div>
-
     );
 }
 

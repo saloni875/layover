@@ -22,6 +22,7 @@ function CreateProduct() {
         collection: "",
         discountType: "none",
         discountValue: "0",
+        isFeatured: false,
     });
 
     const [loadingCategories, setLoadingCategories] = useState(true);
@@ -550,6 +551,41 @@ function CreateProduct() {
                         </div>
                     )}
                 </section>
+
+
+                <div className="border-t border-pink-100" />
+
+                {/* Featured Product */}
+                <section>
+                    <h3 className="mb-4 font-['Playfair_Display'] text-lg font-semibold text-gray-800">
+                        Homepage Display
+                    </h3>
+
+                    <label className="flex cursor-pointer items-center justify-between rounded-xl border border-pink-200 bg-pink-50/40 p-4">
+                        <div>
+                            <p className="text-sm font-medium text-gray-800">
+                                Featured Product
+                            </p>
+                            <p className="mt-1 text-xs text-gray-500">
+                                Show this product in the Featured Products section on the homepage.
+                            </p>
+                        </div>
+
+                        <input
+                            type="checkbox"
+                            checked={formData.isFeatured}
+                            onChange={(e) =>
+                                setFormData((prev) => ({
+                                    ...prev,
+                                    isFeatured: e.target.checked,
+                                }))
+                            }
+                            className="h-5 w-5 cursor-pointer accent-pink-500"
+                        />
+                    </label>
+                </section>
+
+                <div className="border-t border-pink-100" />
 
                 <button
                     type="button"

@@ -11,6 +11,9 @@ import wishlistRoutes from "./routes/wishlistRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
+import customerRoutes from "./routes/customerRoutes.js";
+import bannerRoutes from "./routes/bannerRoutes.js";
+import analyticsRoutes from "./routes/analyticsRoutes.js";
 
 
 const app = express();
@@ -40,7 +43,9 @@ app.use("/api/wishlist", protect, wishlistRoutes);
 app.use("/api/cart", protect, cartRoutes);
 app.use("/api/uploads", protect, adminOnly, uploadRoutes);
 app.use("/api/orders", protect, orderRoutes);
-
+app.use("/api/customers", protect, adminOnly, customerRoutes);
+app.use("/api/analytics", protect, adminOnly, analyticsRoutes);
+app.use("/api/banners",  bannerRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.send("ShopWithSamy API is running!");
