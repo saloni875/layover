@@ -41,7 +41,7 @@ app.get("/api/auth/admin-test", protect, adminOnly, (req, res) => {
 });
 app.use("/api/wishlist", protect, wishlistRoutes);
 app.use("/api/cart", protect, cartRoutes);
-app.use("/api/uploads", protect, adminOnly, uploadRoutes);
+app.use("/api/uploads",  uploadRoutes);
 app.use("/api/orders", protect, orderRoutes);
 app.use("/api/customers", protect, adminOnly, customerRoutes);
 app.use("/api/analytics", protect, adminOnly, analyticsRoutes);
