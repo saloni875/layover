@@ -1,4 +1,4 @@
-import {  useEffect } from "react";
+import { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import Navbar from './components/Navbar';
@@ -22,6 +22,9 @@ import AdminDashboard from "./pages/AdminDashboard";
 import useCartStore from "./store/cartStore";
 import api from "./api";
 import useWishlistStore from "./store/wishlistStore";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsConditions from "./pages/TermsConditions";
+import ReturnShippingPolicy from "./pages/ReturnShippingPolicy";
 
 // Protect customer-only pages
 function ProtectedRoute({ children }) {
@@ -267,6 +270,14 @@ function App() {
             </AdminRoute>
           }
         />
+
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-and-conditions" element={<TermsConditions />} />
+        <Route
+          path="/return-shipping-policy"
+          element={<ReturnShippingPolicy />}
+        />
+
         <Route
           path="*"
           element={

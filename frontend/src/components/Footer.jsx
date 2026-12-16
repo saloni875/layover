@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Footer() {
 
@@ -85,19 +86,19 @@ function Footer() {
                         </h4>
                         {openSection === "information" && <div className="mt-2">
                             <div className="space-y-3">
-                            <p className="cursor-pointer hover:text-pink-600">
-                                Privacy Policy
-                            </p>
+                                <Link to="/privacy-policy" className="block hover:text-pink-600">
+                                    Privacy Policy
+                                </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
-                                Terms & Conditions
-                            </p>
+                                <Link to="/terms-and-conditions" className="block hover:text-pink-600">
+                                    Terms & Conditions
+                                </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
-                                Return & Shipping Policy
-                            </p>
+                                <Link to="/return-shipping-policy" className="block hover:text-pink-600">
+                                    Return & Shipping Policy
+                                </Link>
                             </div>
-                            </div>}
+                        </div>}
                     </div>
 
                     {/* Contact */}
@@ -108,19 +109,19 @@ function Footer() {
                         </h4>
                         {openSection === "contact" && <div className="mt-2">
                             <div className="space-y-3">
-                            <p className="cursor-pointer hover:text-pink-600">
-                                Shop
-                            </p>
+                                <Link to="/" className="block hover:text-pink-600">
+                                    Shop
+                                </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
-                                All Products
-                            </p>
+                                <Link to="/category" className="block hover:text-pink-600">
+                                    All Products
+                                </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
-                                Contact Us
-                            </p>
-                        </div>
-                            </div>}
+                                <Link to="/contact" className="block hover:text-pink-600">
+                                    Contact Us
+                                </Link>
+                            </div>
+                        </div>}
                     </div>
 
                     {/* Follow Us */}
@@ -131,19 +132,34 @@ function Footer() {
                         </h4>
                         {openSection === "follow-us" && <div className="mt-2">
                             <div className="space-y-3">
-                            <p className="cursor-pointer hover:text-pink-600">
-                                Instagram
-                            </p>
+                                <a
+                                    href="https://www.instagram.com/shopwithsamy/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block hover:text-pink-600"
+                                >
+                                    Instagram
+                                </a>
 
-                            <p className="cursor-pointer hover:text-pink-600">
-                                YouTube
-                            </p>
+                                <a
+                                    href="https://www.youtube.com/@shopwithsamy"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block hover:text-pink-600"
+                                >
+                                    YouTube
+                                </a>
 
-                            <p className="cursor-pointer hover:text-pink-600">
-                                Facebook
-                            </p>
-                        </div>
-                            </div>}
+                                <a
+                                    href="https://www.facebook.com/shopwithsamy07/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block hover:text-pink-600"
+                                >
+                                    Facebook
+                                </a>
+                            </div>
+                        </div>}
                     </div>
 
 
@@ -176,8 +192,8 @@ function Footer() {
 
                                     <div
                                         className={`overflow-hidden transition-all duration-300 ${openFaq === faq.id
-                                                ? "max-h-80 mt-2"
-                                                : "max-h-0"
+                                            ? "max-h-80 mt-2"
+                                            : "max-h-0"
                                             }`}
                                     >
                                         <p
@@ -201,17 +217,17 @@ function Footer() {
                         </h3>
 
                         <div className="space-y-3">
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <Link to="/privacy-policy" className="block hover:text-pink-600">
                                 Privacy Policy
-                            </p>
+                            </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <Link to="/terms-and-conditions" className="block hover:text-pink-600">
                                 Terms & Conditions
-                            </p>
+                            </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <Link to="/return-shipping-policy" className="block hover:text-pink-600">
                                 Return & Shipping Policy
-                            </p>
+                            </Link>
                         </div>
                     </div>
 
@@ -223,17 +239,17 @@ function Footer() {
                         </h3>
 
                         <div className="space-y-3">
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <Link to="/" className="block hover:text-pink-600">
                                 Shop
-                            </p>
+                            </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <Link to="/category" className="block hover:text-pink-600">
                                 All Products
-                            </p>
+                            </Link>
 
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <Link to="/contact" className="block hover:text-pink-600">
                                 Contact Us
-                            </p>
+                            </Link>
                         </div>
                     </div>
 
@@ -245,17 +261,32 @@ function Footer() {
                         </h3>
 
                         <div className="space-y-3">
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <a
+                                href="https://www.instagram.com/shopwithsamy/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block hover:text-pink-600"
+                            >
                                 Instagram
-                            </p>
+                            </a>
 
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <a
+                                href="https://www.youtube.com/@shopwithsamy"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block hover:text-pink-600"
+                            >
                                 YouTube
-                            </p>
+                            </a>
 
-                            <p className="cursor-pointer hover:text-pink-600">
+                            <a
+                                href="https://www.facebook.com/shopwithsamy07/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block hover:text-pink-600"
+                            >
                                 Facebook
-                            </p>
+                            </a>
                         </div>
                     </div>
 
