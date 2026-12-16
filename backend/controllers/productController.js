@@ -133,7 +133,7 @@ export const createProduct = async (req, res) => {
       stock,
       category,
       collection: collection || null, // Allow null for collection if not provided
-      isFeatured:isFeatured === true || isFeatured || "ture",
+      isFeatured:isFeatured === true || isFeatured || "true",
     });
 
     res.status(201).json({
