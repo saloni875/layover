@@ -1,5 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import {
+    ArrowRight,
+    ArrowLeft,
+    MapPin,
+    Package,
+    ShoppingBag,
+    ShieldCheck,
+    Truck,
+} from "lucide-react";
 import api from "../api";
 
 const WHATSAPP_NUMBER = "916392772210";
@@ -29,6 +38,7 @@ function Checkout() {
     });
 
     const [deliveryMethod, setDeliveryMethod] = useState("standard");
+
     useEffect(() => {
         if (buyNow && buyNowItem) {
             setItems([
@@ -68,16 +78,16 @@ function Checkout() {
         });
     };
 
-   const getProductPrice = (item) => {
-    return Number(
-        item.product?.sellingPrice ??
-        item.product?.price ??
-        0
-    );
-};
+    const getProductPrice = (item) => {
+        return Number(
+            item.product?.sellingPrice ??
+            item.product?.price ??
+            0
+        );
+    };
 
     const subtotal = items.reduce((total, item) => {
-        return total + getProductPrice(item) * item.quantity;
+        return total + getProductPrice(item) * Number(item.quantity || 1);
     }, 0);
 
     const getShippingAddress = () => ({
@@ -113,7 +123,6 @@ function Checkout() {
             }
 
             const response = await api.post("/orders", orderData);
-
             const order = response.data.order || response.data;
 
             navigate(`/payment/${order._id}`);
@@ -145,10 +154,10 @@ function Checkout() {
             return `${index + 1}. ${product?.name}
 Colour: ${item.selectedColor || "Not selected"}
 Quantity: ${item.quantity}
-Price: ₹${(getProductPrice(item) * item.quantity).toFixed(2)}`;
+Price: ₹${(getProductPrice(item) * Number(item.quantity || 1)).toFixed(2)}`;
         }).join("\n\n");
 
-        const message = `Hello ShopWithSamy!
+        const message = `Hello ʟᴀʏᴏ(ꪜ)ᴇʀ⁷!
 
 I would like to place an order.
 
@@ -177,38 +186,46 @@ Please confirm my order.`;
         window.open(whatsappURL, "_blank", "noopener,noreferrer");
     };
 
+    const inputClass =
+        "w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+
+    const labelClass =
+        "mb-2 block text-sm font-semibold text-gray-700";
+
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
-                <p className="text-pink-600">Loading checkout...</p>
+            <div className="flex min-h-screen items-center justify-center bg-white">
+                <p className="text-sm font-medium text-blue-600">
+                    Loading checkout...
+                </p>
             </div>
         );
     }
 
     if (createdOrder) {
         return (
-            <div className="min-h-[75vh] flex items-center justify-center px-4 pt-20">
-                <div className="w-full max-w-md bg-white border border-pink-100 rounded-2xl p-8 text-center shadow-sm">
-                    <h2 className="text-3xl font-bold text-pink-600 font-['Playfair_Display']">
+            <div className="flex min-h-[75vh] items-center justify-center bg-white px-4 pt-20">
+                <div className="w-full max-w-md border border-blue-100 bg-white p-8 text-center shadow-sm">
+                    <h2 className="text-3xl font-bold text-gray-900">
                         Order Placed!
                     </h2>
 
-                    <p className="text-gray-600 mt-4">
+                    <p className="mt-4 text-sm leading-6 text-gray-600">
                         Your order has been saved successfully.
                     </p>
 
-                    <p className="font-semibold mt-4">
+                    <p className="mt-4 font-semibold text-gray-900">
                         Order Number: {createdOrder.orderNumber}
                     </p>
 
-                    <p className="text-sm text-gray-500 mt-3">
+                    <p className="mt-3 text-sm text-gray-500">
                         Your next step is to complete the UPI payment.
                     </p>
 
                     <button
                         type="button"
                         onClick={() => navigate("/")}
-                        className="w-full mt-6 bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-xl font-semibold transition"
+                        className="mt-6 w-full bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700"
                     >
                         Continue Shopping
                     </button>
@@ -218,250 +235,315 @@ Please confirm my order.`;
     }
 
     return (
-        <div className="w-full min-h-screen bg-white px-4 py-8 mt-16">
-            <div className="max-w-xl mx-auto">
+        <main className="min-h-screen bg-[#F7F9FC] px-4 pb-16 pt-24 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
 
-                <h2 className="text-4xl font-bold text-center font-['Playfair_Display'] text-pink-600">
-                    ShopWithSamy
-                </h2>
+                {/* Header */}
+                <div className="mb-9 border-b border-gray-200 pb-6">
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+                        ʟᴀʏᴏ(ꪜ)ᴇʀ⁷
+                    </p>
 
-                <h3 className="text-3xl font-bold text-center font-['Playfair_Display'] mb-8">
-                    Checkout
-                </h3>
+                    <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                        Checkout
+                    </h1>
+
+                    <p className="mt-2 text-sm text-gray-500">
+                        Complete your delivery details to continue.
+                    </p>
+                </div>
 
                 <form
                     ref={formRef}
                     onSubmit={handlePlaceOrder}
-                    className="space-y-5"
+                    className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3 lg:gap-10"
                 >
-                    {/* DELIVERY INFORMATION */}
+                    {/* Left: Delivery Details */}
+                    <div className="space-y-7 lg:col-span-2">
 
-                    <div>
-                        <h2
-                            className="text-2xl font-bold mb-5 text-pink-600"
-                            style={{ fontFamily: "Dancing Script, cursive" }}
-                        >
-                            Delivery Information
-                        </h2>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                Full Name <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                name="fullName"
-                                value={formData.fullName}
-                                onChange={handleChange}
-                                placeholder="Enter your full name"
-                                required
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                Phone Number <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="tel"
-                                name="phone"
-                                value={formData.phone}
-                                onChange={handleChange}
-                                placeholder="Enter your phone number"
-                                required
-                                pattern="[0-9]{10}"
-                                maxLength={10}
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                House Number / Flat No. <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                name="houseNo"
-                                value={formData.houseNo}
-                                onChange={handleChange}
-                                placeholder="House number or flat number"
-                                required
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                Address / Street <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                name="addressLine1"
-                                value={formData.addressLine1}
-                                onChange={handleChange}
-                                placeholder="Street, road, building"
-                                required
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                Locality / Area <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                name="locality"
-                                value={formData.locality}
-                                onChange={handleChange}
-                                placeholder="Enter your locality"
-                                required
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                City <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                name="city"
-                                value={formData.city}
-                                onChange={handleChange}
-                                placeholder="Enter your city"
-                                required
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                State <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                name="state"
-                                value={formData.state}
-                                onChange={handleChange}
-                                placeholder="Enter your state"
-                                required
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="block text-sm font-semibold mb-2">
-                                Pincode <span className="text-pink-500">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                name="pincode"
-                                value={formData.pincode}
-                                onChange={handleChange}
-                                placeholder="Enter your pincode"
-                                required
-                                pattern="[0-9]{6}"
-                                maxLength={6}
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
-                    </div>
-
-                    {/* DELIVERY METHOD */}
-
-                    <div className="pt-4">
-                        <h2 className="text-xl font-bold mb-4">
-                            Choose Delivery Method
-                        </h2>
-
-                        <div className="space-y-3">
-                            <label className="flex items-center gap-3 border border-gray-300 rounded-xl p-4 cursor-pointer">
-                                <input
-                                    type="radio"
-                                    name="delivery"
-                                    value="standard"
-                                    checked={deliveryMethod === "standard"}
-                                    onChange={(e) => setDeliveryMethod(e.target.value)}
-                                />
+                        <section className="border border-gray-200 bg-white p-5 sm:p-7">
+                            <div className="mb-7 flex items-center gap-3 border-b border-gray-100 pb-5">
+                                <div className="flex h-10 w-10 items-center justify-center bg-blue-50 text-blue-600">
+                                    <MapPin size={20} />
+                                </div>
 
                                 <div>
-                                    <p className="font-semibold">Standard Shipping</p>
-                                    <p className="text-sm text-gray-500">
-                                        Regular delivery
+                                    <h2 className="text-lg font-bold text-gray-900">
+                                        Delivery Information
+                                    </h2>
+
+                                    <p className="mt-1 text-xs text-gray-500">
+                                        Where should we deliver your order?
                                     </p>
                                 </div>
-                            </label>
+                            </div>
 
-                            <label className="flex items-center gap-3 border border-gray-300 rounded-xl p-4 cursor-pointer">
-                                <input
-                                    type="radio"
-                                    name="delivery"
-                                    value="speed"
-                                    checked={deliveryMethod === "speed"}
-                                    onChange={(e) => setDeliveryMethod(e.target.value)}
-                                />
+                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>
+                                        Full Name <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="fullName"
+                                        value={formData.fullName}
+                                        onChange={handleChange}
+                                        placeholder="Enter your full name"
+                                        required
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>
+                                        Phone Number <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        value={formData.phone}
+                                        onChange={handleChange}
+                                        placeholder="10-digit mobile number"
+                                        required
+                                        pattern="[0-9]{10}"
+                                        maxLength={10}
+                                        className={inputClass}
+                                    />
+                                </div>
 
                                 <div>
-                                    <p className="font-semibold">Speed Post</p>
-                                    <p className="text-sm text-gray-500">
-                                        Faster delivery
+                                    <label className={labelClass}>
+                                        House / Flat Number <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="houseNo"
+                                        value={formData.houseNo}
+                                        onChange={handleChange}
+                                        placeholder="House or flat number"
+                                        required
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className={labelClass}>
+                                        Locality / Area <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="locality"
+                                        value={formData.locality}
+                                        onChange={handleChange}
+                                        placeholder="Enter locality"
+                                        required
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>
+                                        Address / Street <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="addressLine1"
+                                        value={formData.addressLine1}
+                                        onChange={handleChange}
+                                        placeholder="Street, road or building"
+                                        required
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className={labelClass}>
+                                        City <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="city"
+                                        value={formData.city}
+                                        onChange={handleChange}
+                                        placeholder="Enter city"
+                                        required
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className={labelClass}>
+                                        State <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="state"
+                                        value={formData.state}
+                                        onChange={handleChange}
+                                        placeholder="Enter state"
+                                        required
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>
+                                        Pincode <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="pincode"
+                                        value={formData.pincode}
+                                        onChange={handleChange}
+                                        placeholder="6-digit pincode"
+                                        required
+                                        pattern="[0-9]{6}"
+                                        maxLength={6}
+                                        className={inputClass}
+                                    />
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Delivery Method */}
+                        <section className="border border-gray-200 bg-white p-5 sm:p-7">
+                            <div className="mb-6 flex items-center gap-3">
+                                <div className="flex h-10 w-10 items-center justify-center bg-blue-50 text-blue-600">
+                                    <Truck size={20} />
+                                </div>
+
+                                <div>
+                                    <h2 className="text-lg font-bold text-gray-900">
+                                        Delivery Method
+                                    </h2>
+
+                                    <p className="mt-1 text-xs text-gray-500">
+                                        Select your preferred delivery option.
                                     </p>
                                 </div>
-                            </label>
-                        </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label
+                                    className={`flex cursor-pointer items-start gap-3 border p-4 transition ${deliveryMethod === "standard"
+                                            ? "border-blue-500 bg-blue-50"
+                                            : "border-gray-200 hover:border-blue-200"
+                                        }`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name="delivery"
+                                        value="standard"
+                                        checked={deliveryMethod === "standard"}
+                                        onChange={(e) => setDeliveryMethod(e.target.value)}
+                                        className="mt-1 accent-blue-600"
+                                    />
+
+                                    <div>
+                                        <p className="text-sm font-bold text-gray-900">
+                                            Standard Shipping
+                                        </p>
+
+                                        <p className="mt-1 text-xs leading-5 text-gray-500">
+                                            Regular delivery
+                                        </p>
+                                    </div>
+                                </label>
+
+                                <label
+                                    className={`flex cursor-pointer items-start gap-3 border p-4 transition ${deliveryMethod === "speed"
+                                            ? "border-blue-500 bg-blue-50"
+                                            : "border-gray-200 hover:border-blue-200"
+                                        }`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name="delivery"
+                                        value="speed"
+                                        checked={deliveryMethod === "speed"}
+                                        onChange={(e) => setDeliveryMethod(e.target.value)}
+                                        className="mt-1 accent-blue-600"
+                                    />
+
+                                    <div>
+                                        <p className="text-sm font-bold text-gray-900">
+                                            Speed Post
+                                        </p>
+
+                                        <p className="mt-1 text-xs leading-5 text-gray-500">
+                                            Faster delivery
+                                        </p>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
                     </div>
+                    {/* Right: Order Summary */}
+                    <aside className="h-fit border border-blue-100 bg-white p-5 shadow-sm sm:p-7 lg:sticky lg:top-24">
 
-                    {/* ORDER SUMMARY */}
+                        <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-5">
+                            <div className="flex h-10 w-10 items-center justify-center bg-blue-50 text-blue-600">
+                                <ShoppingBag size={20} />
+                            </div>
 
-                    <div className="border-t border-gray-200 pt-6">
-                        <h2 className="text-xl font-bold mb-5">
-                            Order Summary
-                        </h2>
+                            <div>
+                                <h2 className="text-lg font-bold text-gray-900">
+                                    Order Summary
+                                </h2>
+                                <p className="mt-1 text-xs text-gray-500">
+                                    {items.length} {items.length === 1 ? "product" : "products"}
+                                </p>
+                            </div>
+                        </div>
 
                         {items.length > 0 ? (
-                            <div className="space-y-4">
+                            <div className="max-h-[400px] space-y-5 overflow-y-auto pr-1">
                                 {items.map((item) => {
                                     const product = item.product;
                                     const price = getProductPrice(item);
+                                    const quantity = Number(item.quantity || 1);
 
                                     return (
                                         <div
                                             key={`${product?._id}-${item.selectedColor || ""}`}
-                                            className="flex gap-3 border-b border-gray-100 pb-4"
+                                            className="flex gap-4 border-b border-gray-100 pb-5"
                                         >
-                                            <img
-                                                src={product?.images?.[0]}
-                                                alt={product?.name}
-                                                className="w-20 h-20 rounded-lg object-cover"
-                                            />
+                                            <div className="h-20 w-20 flex-none overflow-hidden bg-[#F3F6FB]">
+                                                {product?.images?.[0] && (
+                                                    <img
+                                                        src={product.images[0]}
+                                                        alt={product?.name || "Product"}
+                                                        className="h-full w-full object-cover"
+                                                    />
+                                                )}
+                                            </div>
 
-                                            <div className="flex-1">
-                                                <h3 className="font-semibold">
+                                            <div className="min-w-0 flex-1">
+                                                <h3 className="text-sm font-semibold text-gray-900">
                                                     {product?.name}
                                                 </h3>
 
                                                 {item.selectedColor && (
-                                                    <p className="text-sm text-gray-500">
+                                                    <p className="mt-1 text-xs text-gray-500">
                                                         Colour: {item.selectedColor}
                                                     </p>
                                                 )}
 
-                                                <p className="text-sm text-gray-500">
-                                                    Quantity: {item.quantity}
+                                                <p className="mt-1 text-xs text-gray-500">
+                                                    Quantity: {quantity}
                                                 </p>
 
-                                                <p className="font-semibold text-pink-500 mt-1">
-                                                    ₹{(price * item.quantity).toFixed(2)}
+                                                <p className="mt-2 text-sm font-bold text-blue-700">
+                                                    ₹{(price * quantity).toFixed(2)}
                                                 </p>
                                             </div>
                                         </div>
@@ -469,55 +551,71 @@ Please confirm my order.`;
                                 })}
                             </div>
                         ) : (
-                            <p className="text-gray-500 text-sm">
+                            <p className="py-5 text-sm text-gray-500">
                                 Your cart is empty.
                             </p>
                         )}
-                    </div>
 
-                    {/* PRICE SUMMARY */}
+                        {/* Price Details */}
+                        <div className="mt-6 space-y-4">
+                            <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Product Total</span>
+                                <span className="font-semibold text-gray-900">
+                                    ₹{subtotal.toFixed(2)}
+                                </span>
+                            </div>
 
-                    <div className="border-t border-gray-200 pt-5 space-y-3">
-                        <div className="flex justify-between">
-                            <span>Product Total</span>
-                            <span>₹{subtotal.toFixed(2)}</span>
+                            <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Shipping</span>
+                                <span className="font-medium text-gray-700">₹0.00</span>
+                            </div>
+
+                            <div className="border-t border-blue-100 pt-5">
+                                <div className="flex items-center justify-between gap-3">
+                                    <span className="font-bold text-gray-900">Total</span>
+                                    <span className="text-xl font-bold text-blue-700">
+                                        ₹{subtotal.toFixed(2)}
+                                    </span>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="flex justify-between">
-                            <span>Shipping</span>
-                            <span>₹0.00</span>
+                        {/* Actions */}
+                        <button
+                            type="submit"
+                            disabled={submitting || items.length === 0}
+                            className="mt-7 flex w-full items-center justify-center gap-2 bg-blue-600 px-5 py-4 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {submitting ? "Placing Order..." : "Place Order"}
+                            {!submitting && <ArrowRight size={17} />}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={handleWhatsAppOrder}
+                            disabled={items.length === 0}
+                            className="mt-3 w-full border border-blue-200 bg-white px-5 py-3.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            Place Order via WhatsApp
+                        </button>
+
+                        <div className="mt-5 flex items-center justify-center gap-2 text-xs text-gray-500">
+                            <ShieldCheck size={16} className="text-blue-600" />
+                            Your order details are securely submitted.
                         </div>
 
-                        <div className="border-t pt-3 flex justify-between text-lg font-bold">
-                            <span>Total</span>
-                            <span className="text-pink-500">
-                                ₹{subtotal.toFixed(2)}
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* ORDER BUTTONS */}
-
-                    <button
-                        type="submit"
-                        disabled={submitting || items.length === 0}
-                        className="w-full bg-pink-500 hover:bg-pink-600 disabled:opacity-60 text-white py-3 rounded-xl font-semibold transition"
-                    >
-                        {submitting ? "Placing Order..." : "Place Order"}
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={handleWhatsAppOrder}
-                        disabled={items.length === 0}
-                        className="w-full border-2 border-pink-500 text-pink-600 hover:bg-pink-50 disabled:opacity-60 py-3 rounded-xl font-semibold transition"
-                    >
-                        Place Order via WhatsApp
-                    </button>
+                        <button
+                            type="button"
+                            onClick={() => navigate("/")}
+                            className="mt-5 flex w-full items-center justify-center gap-2 text-sm font-medium text-gray-500 transition hover:text-blue-600"
+                        >
+                            <ArrowLeft size={15} />
+                            Continue Shopping
+                        </button>
+                    </aside>
                 </form>
             </div>
-        </div>
+        </main>
     );
-}
-
+}       
 export default Checkout;

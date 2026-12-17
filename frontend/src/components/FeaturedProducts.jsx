@@ -14,7 +14,6 @@ function FeaturedProducts({ wishlistItems = [], toggleWishlist }) {
                 setError("");
 
                 const response = await api.get("/products/featured");
-
                 setProducts(response.data.products || []);
             } catch (err) {
                 setError(
@@ -31,7 +30,7 @@ function FeaturedProducts({ wishlistItems = [], toggleWishlist }) {
 
     if (loading) {
         return (
-            <p className="text-center text-pink-500 my-8">
+            <p className="my-12 text-center text-sm font-medium text-gray-500">
                 Loading featured products...
             </p>
         );
@@ -39,7 +38,7 @@ function FeaturedProducts({ wishlistItems = [], toggleWishlist }) {
 
     if (error) {
         return (
-            <p className="text-center text-red-500 my-8">
+            <p className="my-12 text-center text-sm font-medium text-red-600">
                 {error}
             </p>
         );
@@ -50,23 +49,29 @@ function FeaturedProducts({ wishlistItems = [], toggleWishlist }) {
     }
 
     return (
-        <section className="w-full mt-8 px-2">
-            <p
-                className="text-2xl font-bold text-center text-pink-400"
-                style={{ fontFamily: "Dancing Script, cursive" }}
-            >
-                Handpicked with love
-            </p>
+        <section className="mt-14 w-full px-4 sm:px-6 lg:mt-20 lg:px-8">
+            {/* Section Heading */}
+            <div className="mb-7 text-center">
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+                    Selected for You
+                </p>
 
-            <h2 className="text-3xl font-bold text-center font-['Playfair_Display'] mb-5">
-                Featured Products
-            </h2>
+                <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+                    Featured Products
+                </h2>
 
-            <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory">
+                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
+                    Explore some of our highlighted picks and find
+                    something you love.
+                </p>
+            </div>
+
+            {/* Products */}
+            <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 scrollbar-hide">
                 {products.map((product) => (
                     <div
                         key={product._id}
-                        className="flex-none w-[calc((100%-12px)/2)] lg:w-[calc((100%-60px)/6)] snap-start"
+                        className="w-[calc((100%-16px)/2)] flex-none snap-start sm:w-[calc((100%-32px)/3)] lg:w-[calc((100%-80px)/6)]"
                     >
                         <ProductCard
                             id={product._id}

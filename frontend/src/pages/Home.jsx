@@ -7,50 +7,87 @@ import Review from "../components/Review";
 import AnnouncementBar from "../components/AnnouncementBar";
 import FeaturedProducts from "../components/FeaturedProducts";
 
-
 function Home({ wishlistItems = [], toggleWishlist }) {
-
-
     return (
         <>
-        
-        <AnnouncementBar/>
-        <div className="home-container flex flex-col items-center justify-center bg-pink-00 mt-2">
-            <p className="text-2xl font-bold text-center mt-4 text-pink-400 mt-4" style={{ fontFamily: "Dancing Script, cursive" }}>Cute little things, made with love.</p>
-            <h1 className="text-4xl font-bold text-center font-['Playfair_Display']">Welcome to ShopWithSamy</h1>
+            <AnnouncementBar />
 
-            {/*  */}
-            
-            
-            <Hero/>
+            <main className="home-container mt-2 flex flex-col items-center justify-center bg-white">
 
-            <OfferBanner/>
+                {/* Brand Introduction */}
+                <section className="w-full px-5 pb-7 pt-8 text-center mt-10">
+                    <p className="mb-3 font-['Playfair_Display'] text-2xl font-medium text-[#2563EB] md:text-3xl">
+                        Style Your Everyday
+                    </p>
 
-            <Category />
+                    <h1 className="font-['Playfair_Display'] text-4xl font-bold text-[#111827]  md:text-5xl">
+                        Welcome to ʟᴀʏᴏ(ꪜ)ᴇʀ⁷
+                    </h1>
 
-            <FeaturedProducts wishlistItems={wishlistItems} toggleWishlist={toggleWishlist} />
+                    <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#4B5563] md:text-base">
+                        Discover something you love. Explore beautiful finds
+                        and everyday favourites chosen just for you.
+                    </p>
 
-            <LitteleThings/>
+                    <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#2563EB]" />
+                </section>
 
-            <AboutShop/>
+                {/* Main Banner */}
+                <Hero />
 
-            <Review/>
+                {/* Current Offers */}
+                <OfferBanner />
 
+                {/* Shop Categories */}
+                <Category />
 
-            <div className="flex flex-col items-center justify-center w-[90%] max-w-sm  rounded-2xl mb-4 shadow-md bg-gradient-to-r from-pink-200 to-white border border-pink-200 mt-8 p-4 ">
-                <a href="https://www.instagram.com/shopwithsamy" className="text-xl font-bold text-center mt-4 text-pink-400 mt-4" style={{ fontFamily: "Dancing Script, cursive" }}>@ShopWithSamy</a>
+                {/* Featured Products */}
+                <FeaturedProducts
+                    wishlistItems={wishlistItems}
+                    toggleWishlist={toggleWishlist}
+                />
 
-                <h3 className="text-3xl font-bold text-center font-['Playfair_Display']">Come Say Hi on Instagram</h3>
+                {/* Little Details */}
+                <LitteleThings />
 
-                <p className="text-xl font-bold text-center mt-4 text-pink-400 mt-4" style={{ fontFamily: "Dancing Script, cursive" }}>Follow along for new drops, updates & little giveaways. ♡</p>
+                {/* About */}
+                <AboutShop />
 
-                <a href="https://www.instagram.com/shopwithsamy"> <div className="bg-pink-200 text-black text-sm rounded-2xl border border-pink-300 p-2 text-center mt-2 tracking-widest">Follow Us</div> </a>
+                {/* Customer Reviews */}
+                <Review />
 
-            </div>
-             
-        </div>
-        
-        
+                {/* Instagram Section */}
+                <section className="relative my-12 w-[92%] max-w-3xl overflow-hidden rounded-3xl border border-[#BFDBFE] bg-gradient-to-br from-[#DBEAFE] via-white to-[#EFF6FF] px-6 py-12 text-center shadow-md md:px-12">
+
+                    <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#93C5FD]/30" />
+                    <div className="absolute -bottom-14 -left-10 h-40 w-40 rounded-full bg-[#60A5FA]/20" />
+
+                    <div className="relative z-10">
+                        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+                            Let's stay connected
+                        </p>
+
+                        <h2 className="font-['Playfair_Display']  text-3xl font-bold text-[#111827] md:text-4xl">
+                            A Little More in Your Feed
+                        </h2>
+
+                        <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#4B5563] md:text-base">
+                            Follow us for new arrivals, special updates
+                            and a little everyday inspiration.
+                        </p>
+
+                        <a
+                            href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-7 inline-block rounded-full bg-[#2563EB] px-8 py-3 text-sm font-semibold tracking-wide text-white shadow-md transition-colors hover:bg-[#1D4ED8]"
+                        >
+                            Follow Along
+                        </a>
+                    </div>
+                </section>
+
+            </main>
         </>
     );
 }

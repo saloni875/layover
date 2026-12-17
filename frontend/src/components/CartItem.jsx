@@ -17,35 +17,35 @@ function CartItem({ item, removeFromCart }) {
         : 0;
 
     return (
-        <div className="flex gap-4 sm:gap-6 bg-white border border-pink-100 rounded-2xl p-3 sm:p-5 shadow-sm">
+        <div className="flex gap-4 rounded-2xl border border-[#DBEAFE] bg-white p-3 shadow-sm sm:gap-6 sm:p-5">
 
             {/* PRODUCT IMAGE */}
-            <div className="w-28 h-28 sm:w-36 sm:h-36 shrink-0 bg-pink-50 rounded-xl overflow-hidden">
+            <div className="h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-[#EFF6FF] sm:h-36 sm:w-36">
                 {image && (
                     <img
                         src={image}
                         alt={item.name}
-                        className="w-full h-full object-cover"
+                        className="h-full w-full object-cover"
                     />
                 )}
             </div>
 
             {/* PRODUCT INFORMATION */}
-            <div className="flex-1 min-w-0 flex flex-col justify-between">
+            <div className="flex min-w-0 flex-1 flex-col justify-between">
 
                 <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-gray-800 line-clamp-2">
+                    <h3 className="line-clamp-2 text-base font-semibold text-[#111827] sm:text-lg">
                         {item.name}
                     </h3>
 
                     {item.selectedColor && (
-                        <p className="text-sm text-gray-500 mt-2">
+                        <p className="mt-2 text-sm text-gray-500">
                             Colour: <span className="capitalize">{item.selectedColor}</span>
                         </p>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-2 mt-2">
-                        <span className="text-lg font-bold text-gray-900">
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="text-lg font-bold text-[#111827]">
                             ₹{sellingPrice.toFixed(2)}
                         </span>
 
@@ -55,24 +55,25 @@ function CartItem({ item, removeFromCart }) {
                                     ₹{originalPrice.toFixed(2)}
                                 </span>
 
-                                <span className="text-xs font-semibold text-green-600">
+                                <span className="text-xs font-semibold text-[#16A34A]">
                                     {discountPercentage}% OFF
                                 </span>
                             </>
                         )}
                     </div>
 
-                    <p className="text-sm text-gray-500 mt-2">
+                    <p className="mt-2 text-sm text-gray-500">
                         Quantity: {quantity}
                     </p>
                 </div>
 
-                <div className="flex justify-between items-center gap-2 mt-4">
+                <div className="mt-4 flex items-center justify-between gap-2">
                     <div>
                         <p className="text-xs text-gray-500">
                             Item total
                         </p>
-                        <p className="text-lg font-bold text-pink-600">
+
+                        <p className="text-lg font-bold text-[#2563EB]">
                             ₹{(sellingPrice * quantity).toFixed(2)}
                         </p>
                     </div>
@@ -83,7 +84,7 @@ function CartItem({ item, removeFromCart }) {
                             removeFromCart(productId, item.selectedColor)
                         }
                         aria-label="Remove product from cart"
-                        className="flex items-center gap-1.5 text-sm text-red-500 hover:text-red-700 transition"
+                        className="flex items-center gap-1.5 text-sm text-red-500 transition hover:text-red-700"
                     >
                         <Trash2 size={17} />
                         <span className="hidden sm:inline">Remove</span>

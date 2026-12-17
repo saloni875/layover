@@ -1,54 +1,71 @@
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Heart, ArrowUpRight } from "lucide-react";
 
 function WishlistItem({ item, toggleWishlist }) {
+    const productId = item._id || item.id;
+    const image = item.images?.[0] || item.image;
+
     return (
-        <div className="w-full bg-white rounded-2xl shadow-sm border border-pink-100 p-3 flex flex-col">
+        <article className="group flex h-full flex-col">
 
             {/* Product Image */}
-            <div className="w-full aspect-square bg-pink-100 rounded-xl overflow-hidden relative">
-
-                <img
-                    src={item.images?.[0] || item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover"
-                />
+            <div className="relative aspect-square w-full overflow-hidden bg-[#F3F6FB]">
+                <Link
+                    to={`/product/${productId}`}
+                    className="block h-full w-full"
+                >
+                    <img
+                        src={image}
+                        alt={item.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                </Link>
 
                 {/* Remove Wishlist */}
                 <button
+                    type="button"
                     onClick={() => toggleWishlist(item)}
-                    className="absolute top-3 right-3 bg-white rounded-full p-2 shadow-md"
+                    className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-110"
                     aria-label="Remove from wishlist"
                 >
                     <Heart
-                        size={21}
+                        size={20}
                         fill="currentColor"
-                        className="text-pink-500"
+                        className="text-[#2563EB]"
                     />
                 </button>
 
+                <Link
+                    to={`/product/${productId}`}
+                    aria-label={`View ${item.name}`}
+                    className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white text-[#111827] opacity-0 shadow-md transition-all duration-300 hover:bg-[#2563EB] hover:text-white group-hover:translate-y-0 group-hover:opacity-100"
+                >
+                    <ArrowUpRight size={20} />
+                </Link>
             </div>
 
             {/* Product Details */}
-            <div className="mt-3 flex flex-col gap-2">
-
-                <h3 className="text-base font-bold text-center font-['Playfair_Display']">
-                    {item.name}
-                </h3>
-
-                <p className="text-pink-500 font-bold text-center">
-                    ₹{Number(item.price).toFixed(2)}
-                </p>
-
-                <Link to={`/product/${item.id}`}>
-                    <button className="w-full rounded-xl bg-pink-500 text-white py-2 font-semibold hover:bg-pink-600 transition">
-                        View Product
-                    </button>
+            <div className="flex flex-1 flex-col pt-4">
+                <Link to={`/product/${productId}`}>
+                    <h3 className="line-clamp-2 min-h-12 text-left text-sm font-semibold leading-6 text-[#111827] transition-colors hover:text-[#2563EB] sm:text-base">
+                        {item.name}
+                    </h3>
                 </Link>
 
+                <p className="mt-1 text-left text-base font-bold text-[#111827]">
+                    ₹{Number(item.price || 0).toFixed(2)}
+                </p>
+
+                <Link
+                    to={`/product/${productId}`}
+                    className="mt-4 flex w-full items-center justify-center rounded-md bg-[#2563EB] px-3 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#1D4ED8]"
+                >
+                    View Product
+                </Link>
             </div>
 
-        </div>
+        </article>
     );
 }
 

@@ -3,11 +3,11 @@ import api from "../api";
 
 function Hero() {
     const defaultImages = [
-        "https://images.unsplash.com/photo-1707222611241-f82551eba008?auto=format&fit=crop&w=1920&h=700&q=80",
-        "https://images.unsplash.com/photo-1749027886921-606b713795a1?auto=format&fit=crop&w=1920&h=700&q=80",
-        "https://images.unsplash.com/photo-1668365179846-3333fe14f552?auto=format&fit=crop&w=1920&h=700&q=80",
-        "https://images.unsplash.com/photo-1720159840331-572c324d87e5?auto=format&fit=crop&w=1920&h=700&q=80",
-        "https://images.unsplash.com/photo-1769116416517-594639a769a7?auto=format&fit=crop&w=1920&h=700&q=80",
+        "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1920&h=750&q=85",
+        "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1920&h=750&q=85",
+        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1920&h=750&q=85",
+        "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1920&h=750&q=85",
+        "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1920&h=750&q=85",
     ];
 
     const [images, setImages] = useState(defaultImages);
@@ -50,7 +50,7 @@ function Hero() {
     if (!enabled) return null;
 
     return (
-        <div className="hero-img mt-2 overflow-hidden">
+        <section className="relative mt-2 w-full overflow-hidden">
             <div
                 className="flex transition-transform duration-1000 ease-in-out"
                 style={{
@@ -58,15 +58,50 @@ function Hero() {
                 }}
             >
                 {images.map((image, index) => (
-                    <img
-                        src={image}
+                    <div
                         key={index}
-                        alt={`ShopWithSamy hero ${index + 1}`}
-                        className="w-full shrink-0 object-cover"
-                    />
+                        className="relative h-[360px] w-full shrink-0 sm:h-[440px] md:h-[520px] lg:h-[600px]"
+                    >
+                        <img
+                            src={image}
+                            alt={`ʟᴀʏᴏ(ꪜ)ᴇʀ⁷ collection ${index + 1}`}
+                            className="h-full w-full object-cover object-center"
+                        />
+
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#111827]/75 via-[#111827]/35 to-transparent" />
+                    </div>
                 ))}
             </div>
-        </div>
+
+            {/* Hero Text */}
+            <div className="absolute inset-0 flex items-center">
+                <div className="w-full px-7 sm:px-12 md:px-20 lg:px-28">
+                    <div className="max-w-xl text-white">
+                        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#BFDBFE] sm:text-base">
+                            Style Your Everyday
+                        </p>
+
+                        <h1 className="text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
+                            Find Your
+                            <br />
+                            Everyday Favourites.
+                        </h1>
+
+                        <p className="mt-4 max-w-md text-sm leading-7 text-white/90 sm:text-base">
+                            Discover something you love. Explore our collection
+                            and find the little details that make it yours.
+                        </p>
+
+                        <a
+                            href="/"
+                            className="mt-7 inline-block rounded-full bg-[#2563EB] px-8 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#1D4ED8]"
+                        >
+                            Explore Collection
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     );
 }
 

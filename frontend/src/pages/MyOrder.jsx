@@ -10,7 +10,6 @@ import {
     CheckCircle2,
     Circle,
     Truck,
-    Clock,
     MessageCircle
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -63,25 +62,25 @@ function MyOrders() {
         });
 
     const paymentColors = {
-        pending: "bg-yellow-100 text-yellow-700",
-        submitted: "bg-blue-100 text-blue-700",
-        paid: "bg-green-100 text-green-700",
-        failed: "bg-red-100 text-red-700",
-        refunded: "bg-purple-100 text-purple-700",
+        pending: "bg-amber-50 text-amber-700",
+        submitted: "bg-blue-50 text-blue-700",
+        paid: "bg-green-50 text-green-700",
+        failed: "bg-red-50 text-red-700",
+        refunded: "bg-purple-50 text-purple-700",
     };
 
     const statusColors = {
-        pending: "bg-yellow-100 text-yellow-700",
-        confirmed: "bg-blue-100 text-blue-700",
-        processing: "bg-indigo-100 text-indigo-700",
-        shipped: "bg-purple-100 text-purple-700",
-        delivered: "bg-green-100 text-green-700",
-        cancelled: "bg-red-100 text-red-700",
+        pending: "bg-amber-50 text-amber-700",
+        confirmed: "bg-blue-50 text-blue-700",
+        processing: "bg-indigo-50 text-indigo-700",
+        shipped: "bg-purple-50 text-purple-700",
+        delivered: "bg-green-50 text-green-700",
+        cancelled: "bg-red-50 text-red-700",
     };
 
     const handleCancelWhatsApp = (order) => {
         const message =
-            `Hello ShopWithSamy,\n\nI want to request cancellation of my order.\n\nOrder Number: ${order.orderNumber}\n\nReason for cancellation: [Please enter your exact reason here]\n\nPlease let me know the next steps.`;
+            `Hello,\n\nI want to request cancellation of my order.\n\nOrder Number: ${order.orderNumber}\n\nReason for cancellation: [Please enter your exact reason here]\n\nPlease let me know the next steps.`;
 
         window.open(
             `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
@@ -91,19 +90,25 @@ function MyOrders() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-pink-50 pt-32 text-center">
-                <p className="text-pink-600">Loading your orders...</p>
+            <div className="flex min-h-screen items-center justify-center bg-[#F8FAFF] pt-20">
+                <div className="text-center">
+                    <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" />
+                    <p className="text-sm font-medium text-blue-600">
+                        Loading your orders...
+                    </p>
+                </div>
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="min-h-screen bg-pink-50 pt-32 px-4 text-center">
-                <p className="text-red-500 mb-4">{error}</p>
+            <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFF] px-4 pt-20 text-center">
+                <p className="mb-5 text-sm text-red-600">{error}</p>
+
                 <button
                     onClick={fetchOrders}
-                    className="bg-pink-500 text-white px-5 py-2 rounded-lg"
+                    className="bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
                 >
                     Try Again
                 </button>
@@ -112,33 +117,42 @@ function MyOrders() {
     }
 
     return (
-        <div className="min-h-screen bg-pink-50 pt-28 pb-24 px-4">
-            <div className="max-w-5xl mx-auto">
+        <main className="min-h-screen bg-[#F8FAFF] px-4 pb-20 pt-28 sm:px-6">
+            <div className="mx-auto max-w-5xl">
 
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold text-pink-600">
+                {/* Page Heading */}
+                <div className="mb-9 border-b border-blue-100 pb-6">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-blue-600">
+                        Your Account
+                    </p>
+
+                    <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                         My Orders
                     </h1>
-                    <p className="text-gray-500 mt-2">
+
+                    <p className="mt-2 text-sm text-gray-500">
                         View your purchases and track your orders.
                     </p>
                 </div>
 
                 {orders.length === 0 ? (
-                    <div className="bg-white rounded-2xl p-10 text-center shadow-sm border border-pink-100">
-                        <Package size={55} className="mx-auto text-pink-300 mb-4" />
+                    <div className="border border-blue-100 bg-white px-6 py-14 text-center shadow-sm">
+                        <Package
+                            size={48}
+                            className="mx-auto mb-5 text-blue-300"
+                        />
 
-                        <h2 className="text-xl font-semibold text-gray-700">
-                            No orders yet
+                        <h2 className="text-xl font-bold text-gray-900">
+                            No Orders Yet
                         </h2>
 
-                        <p className="text-gray-500 mt-2 mb-6">
+                        <p className="mt-2 text-sm text-gray-500">
                             Your orders will appear here after checkout.
                         </p>
 
                         <button
                             onClick={() => navigate("/")}
-                            className="bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-lg"
+                            className="mt-7 bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
                         >
                             Start Shopping
                         </button>
@@ -155,33 +169,33 @@ function MyOrders() {
                             return (
                                 <div
                                     key={order._id}
-                                    className="bg-white rounded-2xl border border-pink-100 shadow-sm overflow-hidden"
+                                    className="overflow-hidden border border-blue-100 bg-white shadow-sm"
                                 >
-                                    <div className="p-5 sm:p-6">
+                                    <div className="p-5 sm:p-7">
 
                                         {/* Order Header */}
-                                        <div className="flex flex-wrap justify-between gap-4 mb-5">
+                                        <div className="mb-6 flex flex-wrap justify-between gap-4">
                                             <div>
-                                                <p className="text-xs text-gray-400">
+                                                <p className="text-[11px] font-semibold tracking-wider text-gray-400">
                                                     ORDER NUMBER
                                                 </p>
 
-                                                <h2 className="font-semibold text-gray-800 mt-1">
+                                                <h2 className="mt-1 font-bold text-gray-900">
                                                     {order.orderNumber}
                                                 </h2>
 
-                                                <p className="text-sm text-gray-500 flex items-center gap-2 mt-2">
+                                                <p className="mt-2 flex items-center gap-2 text-sm text-gray-500">
                                                     <CalendarDays size={15} />
                                                     {formatDate(order.createdAt)}
                                                 </p>
                                             </div>
 
                                             <div className="text-right">
-                                                <p className="text-xs text-gray-400">
+                                                <p className="text-[11px] font-semibold tracking-wider text-gray-400">
                                                     TOTAL AMOUNT
                                                 </p>
 
-                                                <p className="text-xl font-bold text-pink-600 mt-1">
+                                                <p className="mt-1 text-xl font-bold text-blue-700">
                                                     ₹{Number(order.totalAmount).toFixed(2)}
                                                 </p>
                                             </div>
@@ -192,27 +206,27 @@ function MyOrders() {
                                             {order.items.map((item, index) => (
                                                 <div
                                                     key={item._id || index}
-                                                    className="flex items-center gap-4"
+                                                    className="flex items-center gap-4 border-t border-gray-100 pt-4 first:border-0 first:pt-0"
                                                 >
                                                     <img
                                                         src={item.image}
                                                         alt={item.name}
-                                                        className="w-16 h-16 rounded-xl object-cover bg-pink-50"
+                                                        className="h-16 w-16 flex-none bg-[#F3F6FB] object-cover sm:h-20 sm:w-20"
                                                     />
 
-                                                    <div className="flex-1 min-w-0">
-                                                        <h3 className="font-medium text-gray-800">
+                                                    <div className="min-w-0 flex-1">
+                                                        <h3 className="truncate text-sm font-semibold text-gray-900">
                                                             {item.name}
                                                         </h3>
 
-                                                        <p className="text-sm text-gray-500 mt-1">
+                                                        <p className="mt-1 text-xs text-gray-500 sm:text-sm">
                                                             Qty: {item.quantity}
                                                             {item.selectedColor &&
                                                                 ` • ${item.selectedColor}`}
                                                         </p>
                                                     </div>
 
-                                                    <p className="font-medium text-gray-700">
+                                                    <p className="text-sm font-semibold text-gray-800">
                                                         ₹{Number(item.price).toFixed(2)}
                                                     </p>
                                                 </div>
@@ -220,13 +234,13 @@ function MyOrders() {
                                         </div>
 
                                         {/* Status Badges */}
-                                        <div className="border-t border-pink-100 mt-5 pt-5 flex flex-wrap gap-3 justify-between">
+                                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-blue-100 pt-5">
                                             <div className="flex flex-wrap gap-2">
-                                                <span className={`text-xs font-medium px-3 py-2 rounded-full capitalize ${paymentColors[order.paymentStatus] || "bg-gray-100 text-gray-600"}`}>
+                                                <span className={`rounded-full px-3 py-2 text-xs font-semibold capitalize ${paymentColors[order.paymentStatus] || "bg-gray-100 text-gray-600"}`}>
                                                     Payment: {order.paymentStatus}
                                                 </span>
 
-                                                <span className={`text-xs font-medium px-3 py-2 rounded-full capitalize ${statusColors[order.status] || "bg-gray-100 text-gray-600"}`}>
+                                                <span className={`rounded-full px-3 py-2 text-xs font-semibold capitalize ${statusColors[order.status] || "bg-gray-100 text-gray-600"}`}>
                                                     Order: {order.status}
                                                 </span>
                                             </div>
@@ -235,7 +249,7 @@ function MyOrders() {
                                                 order.status !== "cancelled" && (
                                                     <button
                                                         onClick={() => navigate(`/payment/${order._id}`)}
-                                                        className="text-sm bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg"
+                                                        className="bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-700 sm:text-sm"
                                                     >
                                                         Complete Payment
                                                     </button>
@@ -247,25 +261,30 @@ function MyOrders() {
                                             onClick={() =>
                                                 setExpandedOrder(isExpanded ? null : order._id)
                                             }
-                                            className="w-full mt-5 pt-4 border-t border-pink-100 flex items-center justify-center gap-2 text-pink-600 font-medium hover:text-pink-700"
+                                            className="mt-5 flex w-full items-center justify-center gap-2 border-t border-blue-100 pt-4 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
                                         >
                                             {isExpanded ? "Hide Order Details" : "View Order Details"}
-                                            {isExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+
+                                            {isExpanded ? (
+                                                <ChevronUp size={18} />
+                                            ) : (
+                                                <ChevronDown size={18} />
+                                            )}
                                         </button>
 
                                         {/* Expanded Details */}
                                         {isExpanded && (
-                                            <div className="mt-5 space-y-6">
+                                            <div className="mt-6 space-y-5">
 
                                                 {/* Tracking */}
-                                                <div className="bg-pink-50 rounded-xl p-5">
-                                                    <h3 className="font-semibold text-gray-800 mb-5 flex items-center gap-2">
-                                                        <Truck size={19} className="text-pink-600" />
+                                                <div className="bg-[#EFF6FF] p-5 sm:p-6">
+                                                    <h3 className="mb-6 flex items-center gap-2 font-bold text-gray-900">
+                                                        <Truck size={19} className="text-blue-600" />
                                                         Order Tracking
                                                     </h3>
 
                                                     {order.status === "cancelled" ? (
-                                                        <p className="text-red-600 font-medium">
+                                                        <p className="text-sm font-medium text-red-600">
                                                             This order has been cancelled.
                                                         </p>
                                                     ) : (
@@ -279,7 +298,7 @@ function MyOrders() {
                                                                         key={step.status}
                                                                         className="flex items-center gap-3"
                                                                     >
-                                                                        <div className={`w-9 h-9 rounded-full flex items-center justify-center ${completed ? "bg-pink-500 text-white" : "bg-white text-gray-400 border border-gray-200"}`}>
+                                                                        <div className={`flex h-9 w-9 items-center justify-center rounded-full ${completed ? "bg-blue-600 text-white" : "border border-blue-100 bg-white text-gray-400"}`}>
                                                                             {completed ? (
                                                                                 <Icon size={18} />
                                                                             ) : (
@@ -288,11 +307,12 @@ function MyOrders() {
                                                                         </div>
 
                                                                         <div>
-                                                                            <p className={`text-sm font-medium ${completed ? "text-pink-700" : "text-gray-400"}`}>
+                                                                            <p className={`text-sm font-semibold ${completed ? "text-blue-700" : "text-gray-400"}`}>
                                                                                 {step.label}
                                                                             </p>
+
                                                                             {index === currentStep && (
-                                                                                <p className="text-xs text-pink-500">
+                                                                                <p className="mt-1 text-xs text-blue-600">
                                                                                     Current status
                                                                                 </p>
                                                                             )}
@@ -303,20 +323,21 @@ function MyOrders() {
                                                         </div>
                                                     )}
                                                 </div>
-
                                                 {/* Shipping Address */}
-                                                <div className="border border-pink-100 rounded-xl p-5">
-                                                    <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-                                                        <MapPin size={19} className="text-pink-600" />
+                                                <div className="border border-blue-100 p-5 sm:p-6">
+                                                    <h3 className="mb-4 flex items-center gap-2 font-bold text-gray-900">
+                                                        <MapPin size={19} className="text-blue-600" />
                                                         Shipping Address
                                                     </h3>
 
                                                     {order.shippingAddress ? (
-                                                        <div className="text-sm text-gray-600 space-y-1">
-                                                            <p className="font-medium text-gray-800">
+                                                        <div className="space-y-1 text-sm text-gray-600">
+                                                            <p className="font-semibold text-gray-900">
                                                                 {order.shippingAddress.fullName}
                                                             </p>
+
                                                             <p>{order.shippingAddress.phone}</p>
+
                                                             <p>
                                                                 {[
                                                                     order.shippingAddress.houseNumber,
@@ -326,6 +347,7 @@ function MyOrders() {
                                                                     order.shippingAddress.locality
                                                                 ].filter(Boolean).join(", ")}
                                                             </p>
+
                                                             <p>
                                                                 {[
                                                                     order.shippingAddress.city,
@@ -342,26 +364,41 @@ function MyOrders() {
                                                 </div>
 
                                                 {/* Payment Details */}
-                                                <div className="border border-pink-100 rounded-xl p-5">
-                                                    <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-                                                        <CreditCard size={19} className="text-pink-600" />
+                                                <div className="border border-blue-100 p-5 sm:p-6">
+                                                    <h3 className="mb-4 flex items-center gap-2 font-bold text-gray-900">
+                                                        <CreditCard size={19} className="text-blue-600" />
                                                         Payment Details
                                                     </h3>
 
-                                                    <div className="text-sm text-gray-600 space-y-2">
+                                                    <div className="space-y-3 text-sm text-gray-600">
                                                         <p>
-                                                            Payment Method: <span className="font-medium">{order.paymentMethod || "UPI Manual"}</span>
+                                                            Payment Method:{" "}
+                                                            <span className="font-semibold text-gray-800">
+                                                                {order.paymentMethod || "UPI Manual"}
+                                                            </span>
                                                         </p>
+
                                                         <p>
-                                                            Payment Status: <span className="font-medium capitalize">{order.paymentStatus}</span>
+                                                            Payment Status:{" "}
+                                                            <span className="font-semibold capitalize text-gray-800">
+                                                                {order.paymentStatus}
+                                                            </span>
                                                         </p>
+
                                                         {order.transactionId && (
                                                             <p>
-                                                                Transaction ID: <span className="font-medium">{order.transactionId}</span>
+                                                                Transaction ID:{" "}
+                                                                <span className="font-semibold text-gray-800">
+                                                                    {order.transactionId}
+                                                                </span>
                                                             </p>
                                                         )}
+
                                                         <p>
-                                                            Total Paid / Order Amount: <span className="font-semibold text-pink-600">₹{Number(order.totalAmount).toFixed(2)}</span>
+                                                            Total Paid / Order Amount:{" "}
+                                                            <span className="font-bold text-blue-700">
+                                                                ₹{Number(order.totalAmount).toFixed(2)}
+                                                            </span>
                                                         </p>
                                                     </div>
                                                 </div>
@@ -371,14 +408,16 @@ function MyOrders() {
                                                     order.status !== "delivered" && (
                                                         <button
                                                             onClick={() => handleCancelWhatsApp(order)}
-                                                            className="w-full flex items-center justify-center gap-2 border border-green-300 text-green-700 hover:bg-green-50 rounded-xl py-3 text-sm font-medium"
+                                                            className="flex w-full items-center justify-center gap-2 border border-blue-200 px-4 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                                                         >
                                                             <MessageCircle size={19} />
                                                             Request Cancellation on WhatsApp
                                                         </button>
                                                     )}
+
                                             </div>
                                         )}
+
                                     </div>
                                 </div>
                             );
@@ -386,7 +425,8 @@ function MyOrders() {
                     </div>
                 )}
             </div>
-        </div>
+        </main>
     );
 }
+
 export default MyOrders;

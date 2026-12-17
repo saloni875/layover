@@ -8,306 +8,314 @@ import {
     Home,
     Info,
     Phone,
-    LogIn,
+    Menu,
     ShieldCheck,
     UserRound,
     Package,
-    UserPlus
 } from "lucide-react";
 
 import useAuthStore from "../store/authStore";
 
 function Navbar({ cartCount = 0, wishlistCount = 0 }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
     const navigate = useNavigate();
 
     const isAuthenticated = useAuthStore(
         (state) => state.isAuthenticated
     );
 
-    const user = useAuthStore(
-        (state) => state.user
-    );
-
-    const logout = useAuthStore(
-        (state) => state.logout
-    );
+    const user = useAuthStore((state) => state.user);
+    const logout = useAuthStore((state) => state.logout);
 
     const isAdmin = isAuthenticated && user?.role === "admin";
 
-    const handleMenuClick = () => {
-        setIsMenuOpen(prev => !prev);
-    };
+    const closeMenu = () => setIsMenuOpen(false);
 
     const handleLogout = () => {
         logout();
-        setIsMenuOpen(false);
+        closeMenu();
         navigate("/");
     };
 
+    const navLink =
+        "text-sm font-semibold text-[#171717] hover:text-[#2563EB] transition-colors duration-200";
+
+    const mobileLink =
+        "flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#171717] hover:bg-[#EAF2FF] hover:text-[#2563EB] transition-colors";
+
     return (
         <>
-            <nav className="nav-bar flex justify-between items-center bg-gradient-to-r from-pink-300 via-white to-pink-400 bg-pink-300 h-16 px-4 fixed top-0 left-0 right-0 w-full z-50 shadow-md mx-auto sm:px-6 sm:py-4">
-                {/* Desktop Navbar */}
-                <div className="hidden lg:flex w-full flex justify-between items-center">
+            {/* Main Navbar */}
+            <nav className="fixed top-0 left-0 right-0 z-50 h-[76px] bg-white border-b border-[#DCE7F7] shadow-sm">
+                <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-5 md:px-8">
 
-                    <div className="nav-bar-left flex items-center gap-6">
-                        <Link to="/" className="flex items-center gap-2">
-                            <img
-                                src="/logo.jpeg"
-                                alt="logo"
-                                className="h-14 md:h-16 w-auto rounded-full"
-                            />
-                        </Link>
-                    </div>
+                    {/* Brand */}
+                    <Link
+                        to="/"
+                        onClick={closeMenu}
+                        className="flex flex-col leading-none"
+                    >
+                        <span className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold tracking-wide text-[#111827]">
+                            ʟᴀʏᴏ(ꪜ)ᴇʀ⁷
+                        </span>
 
-                    <Link to="/">
-                        <h1 className="text-2xl font-bold font-['Playfair_Display'] cursor-pointer">
-                            ShopWithSamy <span className="text-pink-400">♡</span>
-                        </h1>
+                        <span className="mt-1 text-[9px] font-semibold tracking-[3px] uppercase text-[#2563EB]">
+                            Style Your Everyday
+                        </span>
                     </Link>
 
-                    <div className="nav-bar-right flex items-center gap-6">
-
-                        <Link to="/" className="text-lg font-semibold hover:text-pink-600 transition-colors duration-300 relative group font-medium cursor-pointer">
-                            Home
-                            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-pink-500 transition-all duration-500 group-hover:w-full"></span>
-                        </Link>
-                        <Link
-                            to="/cart"
-                            className="relative inline-flex items-center ml-4 hover:text-pink-600 transition-colors duration-300"
-                        >
-                            <ShoppingCart size={22} />
-
-                            {cartCount > 0 && (
-                                <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 rounded-full bg-pink-600 text-white text-xs flex items-center justify-center">
-                                    {cartCount > 99 ? "99+" : cartCount}
-                                </span>
-                            )}
-                        </Link>
-
-                        <Link to="/wishlist" className="text-lg font-semibold hover:text-pink-600 transition-colors duration-300 ml-4 relative group font-medium">
-                            <Heart className="inline-block mr-1" size={22} />
-                            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-pink-500 transition-all duration-500 group-hover:w-full"></span>
-                        </Link>
-
+                    {/* Desktop Navigation */}
+                    <div className="hidden lg:flex items-center gap-8">
+                        <Link to="/" className={navLink}>Home</Link>
+                        <Link to="/about" className={navLink}>Our Story</Link>
+                        <Link to="/contact" className={navLink}>Contact</Link>
 
                         {isAuthenticated && (
                             <>
-                                <Link
-                                    to="/profile"
-                                    className="text-lg font-semibold hover:text-pink-600 transition-colors duration-300 ml-4 flex items-center gap-1"
-                                >
-                                    <UserRound size={20} />
+                                <Link to="/profile" className={navLink}>
                                     Profile
                                 </Link>
 
-                                <Link
-                                    to="/my-orders"
-                                    className="text-lg font-semibold hover:text-pink-600 transition-colors duration-300 ml-4 flex items-center gap-1"
-                                >
-                                    <Package size={20} />
+                                <Link to="/my-orders" className={navLink}>
                                     My Orders
                                 </Link>
                             </>
                         )}
 
-                        {!isAuthenticated ? (
-                            <>
-                                <Link to="/signup" className="text-lg font-semibold hover:text-pink-600 transition-colors duration-300 ml-4 relative group font-medium">
-                                    Signup
-                                    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-pink-500 transition-all duration-500 group-hover:w-full"></span>
-                                </Link>
-
-                                <Link to="/login" className="text-lg font-semibold hover:text-pink-600 transition-colors duration-300 ml-4 relative group font-medium">
-                                    Login
-                                    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-pink-500 transition-all duration-500 group-hover:w-full"></span>
-                                </Link>
-                            </>
-                        ) : (
-                            <>
-                                {isAdmin && (
-                                    <Link
-                                        to="/admin"
-                                        className="text-lg font-semibold bg-gradient-to-r from-pink-400 via-white to-pink-400 p-2 rounded-xl hover:text-pink-700 transition-colors duration-300 ml-4 flex items-center gap-2"
-                                    >
-                                        <ShieldCheck size={20} />
-                                        Admin Panel 🔒
-
-                                    </Link>
-                                )}
-
-                                <button
-                                    onClick={handleLogout}
-                                    className="text-lg font-semibold hover:text-red-600 transition-colors duration-300 ml-4 flex items-center gap-2"
-                                >
-                                    <LogOut size={20} />
-                                    Logout
-                                </button>
-                            </>
+                        {isAdmin && (
+                            <Link
+                                to="/admin"
+                                className="flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8] transition-colors"
+                            >
+                                <ShieldCheck size={17} />
+                                Admin
+                            </Link>
                         )}
-
                     </div>
-                </div>
 
-                {/* Mobile Navbar */}
-                <div className="block lg:hidden flex justify-between gap-4 items-center w-full h-16 shrink-0">
+                    {/* Right Actions */}
+                    <div className="flex items-center gap-4 md:gap-5">
 
-                    <button
-                        className="text-2xl font-bold text-gray-800 hover:text-pink-400 transition-colors duration-300"
-                        onClick={handleMenuClick}
-                    >
-                        ☰
-                    </button>
-
-                    {/* Mobile Menu Drawer */}
-                    <div className={`fixed top-2 left-0 transition-transform ease-in-out duration-500 bg-pink-100 w-[70%] h-[70vh] ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'} p-8 z-40 rounded-l-xl`}>
-
-                        <button
-                            onClick={() => setIsMenuOpen(false)}
-                            className="absolute top-4 right-4 text-xl p-2"
+                        <Link
+                            to="/wishlist"
+                            aria-label="Wishlist"
+                            className="relative text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
                         >
-                            <X size={24} />
-                        </button>
+                            <Heart size={22} strokeWidth={2} />
 
-                        <Link to="/" onClick={() => setIsMenuOpen(false)} className="px-5 py-3 flex items-center gap-3 hover:bg-pink-200 cursor-pointer">
-                            <Home size={20} />
-                            <span>Home</span>
-                        </Link>
-
-                        <Link to="/about" onClick={() => setIsMenuOpen(false)} className="px-5 py-3 flex items-center gap-3 hover:bg-pink-200 cursor-pointer">
-                            <Info size={20} />
-                            <span>About</span>
-                        </Link>
-
-                        <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="px-5 py-3 flex items-center gap-3 hover:bg-pink-200 cursor-pointer">
-                            <Phone size={20} />
-                            <span>Contact</span>
-                        </Link>
-
-                        <Link to="/wishlist" onClick={() => setIsMenuOpen(false)} className="px-5 py-3 flex items-center gap-3 hover:bg-pink-200 cursor-pointer">
-                            <Heart size={20} />
-                            <span>Wishlist</span>
+                            {wishlistCount > 0 && (
+                                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E53935] px-1 text-[10px] font-bold text-white">
+                                    {wishlistCount > 99 ? "99+" : wishlistCount}
+                                </span>
+                            )}
                         </Link>
 
                         <Link
                             to="/cart"
-                            className="px-5 py-3 flex items-center gap-3 hover:bg-pink-200 cursor-pointer"
+                            aria-label="Shopping cart"
+                            className="relative text-[#171717] hover:text-[#2563EB] transition-colors"
                         >
-                            <ShoppingCart size={22} />
-                            <span>Cart</span>
+                            <ShoppingCart size={22} strokeWidth={2} />
 
                             {cartCount > 0 && (
-                                <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 rounded-full bg-pink-600 text-white text-xs flex items-center justify-center">
+                                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E53935] px-1 text-[10px] font-bold text-white">
                                     {cartCount > 99 ? "99+" : cartCount}
                                 </span>
                             )}
                         </Link>
-                        <div className="border-t my-2 border-gray-300 dark:border-gray-700"></div>
+
+                        <div className="hidden lg:block h-6 w-px bg-[#DCE7F7]" />
 
                         {!isAuthenticated ? (
-                            <>
-                                <Link to="/signup" onClick={() => setIsMenuOpen(false)} className="px-5 py-3 flex items-center gap-3 hover:bg-pink-200 cursor-pointer">
-                                    <LogIn size={20} />
-                                    <span>Sign Up</span>
+                            <div className="hidden lg:flex items-center gap-4">
+                                <Link to="/login" className={navLink}>
+                                    Login
                                 </Link>
 
-                                <Link to="/login" onClick={() => setIsMenuOpen(false)} className="px-5 py-3 flex items-center gap-3 hover:bg-pink-200 cursor-pointer">
-                                    <LogIn size={20} />
-                                    <span>Login</span>
+                                <Link
+                                    to="/signup"
+                                    className="rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8] transition-colors"
+                                >
+                                    Sign Up
                                 </Link>
-                            </>
+                            </div>
+                        ) : (
+                            <button
+                                onClick={handleLogout}
+                                className="hidden lg:flex items-center gap-2 text-sm font-semibold text-[#171717] hover:text-[#E53935] transition-colors"
+                            >
+                                <LogOut size={18} />
+                                Logout
+                            </button>
+                        )}
+
+                        {/* Mobile Menu Button */}
+                        <button
+                            onClick={() => setIsMenuOpen(true)}
+                            aria-label="Open menu"
+                            className="lg:hidden text-[#171717]"
+                        >
+                            <Menu size={26} strokeWidth={2.2} />
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            {/* Mobile Drawer */}
+            {isMenuOpen && (
+                <div className="lg:hidden fixed inset-0 z-[60]">
+                    <button
+                        aria-label="Close menu"
+                        onClick={closeMenu}
+                        className="absolute inset-0 bg-black/40"
+                    />
+
+                    <div className="absolute right-0 top-0 h-full w-[82%] max-w-[340px] overflow-y-auto bg-white p-6 shadow-xl">
+
+                        <div className="mb-8 flex items-center justify-between border-b border-[#DCE7F7] pb-5">
+                            <div>
+                                <h2 className="font-['Playfair_Display'] text-2xl font-bold text-[#111827]">
+                                    ʟᴀʏᴏ(ꪜ)ᴇʀ⁷
+                                </h2>
+
+                                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[2px] text-[#2563EB]">
+                                    Style Your Everyday
+                                </p>
+                            </div>
+
+                            <button
+                                onClick={closeMenu}
+                                aria-label="Close menu"
+                                className="text-[#171717]"
+                            >
+                                <X size={24} />
+                            </button>
+                        </div>
+
+                        <div className="space-y-2">
+                            <Link to="/" onClick={closeMenu} className={mobileLink}>
+                                <Home size={19} /> Home
+                            </Link>
+
+                            <Link to="/about" onClick={closeMenu} className={mobileLink}>
+                                <Info size={19} /> Our Story
+                            </Link>
+
+                            <Link to="/contact" onClick={closeMenu} className={mobileLink}>
+                                <Phone size={19} /> Contact
+                            </Link>
+
+                            <Link to="/wishlist" onClick={closeMenu} className={mobileLink}>
+                                <Heart size={19} className="text-[#2563EB]" /> Wishlist
+                            </Link>
+
+                            <Link to="/cart" onClick={closeMenu} className={mobileLink}>
+                                <ShoppingCart size={19} /> Cart
+
+                                {cartCount > 0 && (
+                                    <span className="ml-auto rounded-full bg-[#E53935] px-2 py-0.5 text-xs text-white">
+                                        {cartCount > 99 ? "99+" : cartCount}
+                                    </span>
+                                )}
+                            </Link>
+
+                            {isAuthenticated && (
+                                <>
+                                    <Link to="/profile" onClick={closeMenu} className={mobileLink}>
+                                        <UserRound size={19} /> Profile
+                                    </Link>
+
+                                    <Link to="/my-orders" onClick={closeMenu} className={mobileLink}>
+                                        <Package size={19} /> My Orders
+                                    </Link>
+                                </>
+                            )}
+                        </div>
+
+                        <div className="my-5 border-t border-[#DCE7F7]" />
+
+                        {!isAuthenticated ? (
+                            <div className="space-y-2">
+                                <Link to="/login" onClick={closeMenu} className={mobileLink}>
+                                    Login
+                                </Link>
+
+                                <Link
+                                    to="/signup"
+                                    onClick={closeMenu}
+                                    className="block rounded-lg bg-[#2563EB] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#1D4ED8]"
+                                >
+                                    Create Account
+                                </Link>
+                            </div>
                         ) : (
                             <>
                                 {isAdmin && (
                                     <Link
                                         to="/admin"
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className="px-5 py-3 text-bold flex bg-gradient-to-r from-pink-400 via-white to-pink-400 p-2 items-center gap-3  cursor-pointer"
+                                        onClick={closeMenu}
+                                        className={mobileLink}
                                     >
-                                        <ShieldCheck size={20} />
-                                        <span>🔒Admin Panel</span>
+                                        <ShieldCheck size={19} /> Admin Panel
                                     </Link>
                                 )}
 
                                 <button
                                     onClick={handleLogout}
-                                    className="px-5 py-3 flex items-center gap-3 text-left hover:text-red-700 text-bold transition-colors"
+                                    className={`${mobileLink} w-full text-left hover:text-[#E53935]`}
                                 >
-                                    <LogOut size={20} />
-                                    <span>Logout</span>
+                                    <LogOut size={19} /> Logout
                                 </button>
                             </>
                         )}
-
                     </div>
-
-                    <Link to="/">
-                        <h1 className="text-2xl font-bold font-['Playfair_Display'] cursor-pointer">
-                            ShopWithSamy
-                        </h1>
-                    </Link>
-
-                    <Link
-                        to="/cart"
-                        className="relative inline-flex items-center ml-4 hover:text-pink-600 transition-colors duration-300"
-                    >
-                        <ShoppingCart size={22} />
-
-                        {cartCount > 0 && (
-                            <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 rounded-full bg-pink-600 text-white text-xs flex items-center justify-center">
-                                {cartCount > 99 ? "99+" : cartCount}
-                            </span>
-                        )}
-                    </Link>
-
-                    <Link to="/wishlist" className="text-lg font-semibold hover:text-pink-600 transition-colors duration-300 ml-4 relative group font-medium">
-                        <Heart className="inline-block mr-1" size={22} />
-                    </Link>
-
                 </div>
+            )}
 
+            {/* Mobile Bottom Navigation */}
+            <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 flex h-[62px] items-center justify-around border-t border-[#DCE7F7] bg-white shadow-[0_-3px_12px_rgba(0,0,0,0.06)]">
 
-            </nav>
+                <Link
+                    to="/"
+                    className="flex flex-col items-center gap-1 text-[#171717] hover:text-[#2563EB]"
+                >
+                    <Home size={19} />
+                    <span className="text-[10px] font-semibold">Home</span>
+                </Link>
 
-            {/* Mobile Quick Navigation */}
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 w-full h-16 z-50 bg-gradient-to-r from-pink-200 via-white to-pink-300 bg-white border-t border-pink-200 shadow-[0_-3px_12px_rgba(0,0,0,0.08)] flex items-center justify-around font-['Playfair_Display'] ">
+                <Link
+                    to="/wishlist"
+                    className="flex flex-col items-center gap-1 text-[#2563EB] hover:text-[#1D4ED8]"
+                >
+                    <Heart size={19} />
+                    <span className="text-[10px] font-semibold">Wishlist</span>
+                </Link>
 
                 {isAuthenticated ? (
                     <Link
-                        to="/"
-                        className="flex items-center gap-1 text-bold font-large text-gray-900 hover:text-pink-600"
+                        to="/my-orders"
+                        className="flex flex-col items-center gap-1 text-[#171717] hover:text-[#2563EB]"
                     >
-                        <Home size={21} />
-                        <span>Home</span>
+                        <Package size={19} />
+                        <span className="text-[10px] font-semibold">Orders</span>
                     </Link>
                 ) : (
                     <Link
-                        to="/signup"
-                        className="flex items-center gap-1 text-bold font-large text-gray-900 hover:text-pink-600"
+                        to="/login"
+                        className="flex flex-col items-center gap-1 text-[#171717] hover:text-[#2563EB]"
                     >
-                        <UserPlus size={17} />
-                        <span>Signup</span>
+                        <UserRound size={19} />
+                        <span className="text-[10px] font-semibold">Account</span>
                     </Link>
                 )}
 
                 <Link
-                    to="/my-orders"
-                    className="flex items-center gap-1 text-bold font-large text-gray-900 hover:text-pink-600"
+                    to="/cart"
+                    className="flex flex-col items-center gap-1 text-[#171717] hover:text-[#2563EB]"
                 >
-                    <Package size={17} />
-                    <span>My Orders</span>
+                    <ShoppingCart size={19} />
+                    <span className="text-[10px] font-semibold">Cart</span>
                 </Link>
-
-                <Link
-                    to="/profile"
-                    className="flex items-center gap-1 text-bold font-large text-gray-900 hover:text-pink-600"
-                >
-                    <UserRound size={17} />
-                    <span>Profile</span>
-                </Link>
-
             </div>
         </>
     );

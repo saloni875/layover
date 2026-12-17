@@ -10,6 +10,22 @@ function CategoryProduct({ wishlistItems = [], toggleWishlist }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const categoryLabels = {
+        jewelry: "Jewellery",
+        "hair-accessories": "Hair Accessories",
+        crochet: "Crochet",
+        keychains: "Keychains",
+        photocards: "Photocards",
+        others: "Others",
+        handmade: "Handmade",
+        clutches: "Clutches",
+        "phone-charm": "Phone Charm",
+        gifts: "Gifts",
+    };
+
+    const currentCategory =
+        categoryLabels[categoryName?.toLowerCase()] || categoryName;
+
     useEffect(() => {
         const fetchProducts = async () => {
             try {
@@ -35,41 +51,67 @@ function CategoryProduct({ wishlistItems = [], toggleWishlist }) {
         fetchProducts();
     }, []);
 
+    const normalizeCategory = (value = "") =>
+        value.toLowerCase().trim().replace(/[\s_]+/g, "-");
+
     const categoryProducts = products.filter((product) => {
-        const productCategory = product.category?.name;
+        const productCategory =
+            typeof product.category === "object"
+                ? product.category?.slug || product.category?.name
+                : product.category;
 
         return (
-            productCategory?.toLowerCase() === categoryName?.toLowerCase()
+            normalizeCategory(productCategory) ===
+            normalizeCategory(categoryName)
         );
     });
 
     return (
-        <div className="w-full bg-white mt-16">
-            <h1 className="text-4xl font-bold text-center font-['Playfair_Display']">
-                {categoryName}
-            </h1>
+        <div className="mt-16 min-h-screen w-full bg-white px-3 sm:px-5">
 
+            {/* Heading */}
+            <section className="py-8 text-center">
+                <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+                    Explore Our Collection
+                </p>
+
+                <h1 className="text-3xl font-bold text-[#111827] sm:text-4xl">
+                    {currentCategory}
+                </h1>
+
+                <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-[#2563EB]" />
+            </section>
+
+            {/* Loading */}
             {loading && (
-                <p className="text-center text-pink-500 my-8">
+                <p className="my-12 text-center text-[#2563EB]">
                     Loading products...
                 </p>
             )}
 
+            {/* Error */}
             {error && (
-                <p className="text-center text-red-500 my-8">
+                <p className="my-12 text-center text-red-500">
                     {error}
                 </p>
             )}
 
+            {/* Empty State */}
             {!loading && !error && categoryProducts.length === 0 && (
-                <p className="text-2xl font-bold text-center text-pink-400 m-4"
-                    style={{ fontFamily: "Dancing Script, cursive" }}>
-                    No products available in this category yet.
-                </p>
+                <div className="my-16 text-center">
+                    <h2 className="text-xl font-semibold text-[#111827]">
+                        No products found
+                    </h2>
+
+                    <p className="mt-2 text-sm text-gray-500">
+                        There are no products available in this category yet.
+                    </p>
+                </div>
             )}
 
-            {!loading && !error && (
-                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            {/* Products */}
+            {!loading && !error && categoryProducts.length > 0 && (
+                <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
                     {categoryProducts.map((product) => (
                         <ProductCard
                             key={product._id}
@@ -84,13 +126,15 @@ function CategoryProduct({ wishlistItems = [], toggleWishlist }) {
                 </div>
             )}
 
-            <Link to="/category">
-                <div className="w-full h-[70px] lg:h-[90px] items-center bg-pink-500 my-4 mt-4 flex justify-center">
-                    <p className="text-[1rem] lg:text-2xl text-center text-white font-['Playfair_Display'] cursor-pointer m-4">
-                        ← Back To Category
+            {/* Back Button */}
+            <Link to="/" className="block">
+                <div className="mx-auto my-10 flex min-h-[65px] w-full max-w-7xl items-center justify-center rounded-xl bg-[#2563EB] transition-colors hover:bg-[#1D4ED8]">
+                    <p className="text-base font-semibold text-white sm:text-lg">
+                        ← Back to Home
                     </p>
                 </div>
             </Link>
+
         </div>
     );
 }

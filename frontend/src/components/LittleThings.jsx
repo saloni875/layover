@@ -1,59 +1,75 @@
-
-import { Heart, Sparkles, Store, Package } from "lucide-react";
-import LittleThingsCard from "./LittleThingsCard";
-
-function LitteleThings() {
-
+function LittleThings() {
     const features = [
         {
-            icon: Heart,
-            title: "Made with Love",
-            text: "Every piece is chosen & packed by hand with lots of care."
+            number: "01",
+            title: "Thoughtfully Selected",
+            text: "Discover products selected with attention to detail, quality and everyday style.",
         },
         {
-            icon: Sparkles,
-            title: "Cute & Affordable",
-            text: "Aesthetic little things that won't break the bank."
+            number: "02",
+            title: "Something for Everyone",
+            text: "Explore different collections and find little things that match your personality.",
         },
         {
-            icon: Store,
-            title: "Small Business",
-            text: "Your order genuinely supports a tiny dream. Thank you ♡"
+            number: "03",
+            title: "Easy Shopping",
+            text: "A simple and convenient shopping experience from browsing to checkout.",
         },
         {
-            icon: Package,
-            title: "Carefully Packed",
-            text: "Wrapped up pretty and ready to make you smile"
+            number: "04",
+            title: "Made to Delight",
+            text: "Every order is an opportunity to bring something special to your day.",
         },
-
     ];
 
     return (
-        <>
+        <section className="my-12 w-[92%] max-w-7xl rounded-3xl bg-[#EFF6FF] px-6 py-12 sm:px-10 md:py-16">
 
-            <div className="w-[90%]  bg-pink-100 rounded-2xl  m-2 p-8" >
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#2563EB]">
+                    The Difference
+                </p>
 
-                <div>
+                <h2 className="font-['Playfair_Display']  text-3xl font-bold text-[#111827] sm:text-4xl">
+                    More Than Just Shopping
+                </h2>
 
-                    <p className="text-2xl font-bold text-center mt-4 text-pink-400 mt-4" style={{ fontFamily: "Dancing Script, cursive" }}>the little things</p>
-
-                    <h2 className="text-3xl font-bold text-center font-['Playfair_Display']">Why Shop With Us?</h2>
-
-                </div>
-                
-                <div className=" grid grid-cols-1 md:grid-cols-4 gap-6">
-                    {features.map(feature => (
-                        <LittleThingsCard  title={feature.title}
-                        icon={feature.icon}
-                        text={feature.text}
-                        key={feature.title}/>
-                    ))}
-                </div>
-
+                <p className="mt-4 text-sm leading-7 text-[#6B7280] sm:text-base">
+                    We believe a great shopping experience is about
+                    thoughtful choices, convenience and little details
+                    that make a difference.
+                </p>
             </div>
 
-        </>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+                {features.map((feature, index) => (
+                    <div
+                        key={feature.number}
+                        className={`px-3 ${
+                            index !== 0
+                                ? "lg:border-l lg:border-[#BFDBFE]"
+                                : ""
+                        }`}
+                    >
+                        <span className="text-sm font-bold tracking-widest text-[#2563EB]">
+                            {feature.number}
+                        </span>
+
+                        <h3 className="mt-4 text-xl font-bold text-[#111827]">
+                            {feature.title}
+                        </h3>
+
+                        <p className="mt-3 text-sm leading-7 text-[#6B7280]">
+                            {feature.text}
+                        </p>
+
+                        <div className="mt-5 h-1 w-10 rounded-full bg-[#2563EB]" />
+                    </div>
+                ))}
+            </div>
+
+        </section>
     );
 }
 
-export default LitteleThings;
+export default LittleThings;

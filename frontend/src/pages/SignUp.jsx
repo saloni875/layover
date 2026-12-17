@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { User, Mail, Lock, UserPlus } from "lucide-react";
 import useAuthStore from "../store/authStore";
 
 function SignUP() {
-
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -50,106 +50,203 @@ function SignUP() {
     };
 
     return (
+        <main className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-white px-4 py-12 sm:py-16">
 
-        <div className="home-container flex flex-col items-center justify-center mt-20">
+            <div className="w-full max-w-md">
 
-            <p className="text-2xl font-bold text-center mt-4 text-pink-400 mt-4" style={{ fontFamily: "Dancing Script, cursive" }}>Join us for your little thing!</p>
+                <div className="text-center mb-8">
+                    <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                        <UserPlus size={26} />
+                    </div>
 
-            <h2 className="text-4xl font-bold text-center font-['Playfair_Display']">ShopWithSamy</h2>
-
-            <form onSubmit={handleSubmit} className="flex flex-col justify-center w-[90%] max-w-sm rounded-2xl mb-4 shadow-md bg-pink-50 border border-pink-200 mt-8 p-4">
-
-                <div>
-                    <label htmlFor="fullName" className="text-lg font-semibold text-pink-600 mt-2">FullName:</label>
-
-                    <input
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        type="text"
-                        name="fullName"
-                        id="fullName"
-                        placeholder="Enter your full name"
-                        className="w-full p-2 rounded-md border border-pink-300 mt-1 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent"
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="email" className="text-lg font-semibold text-pink-600 mt-2">Email Address:</label>
-
-                    <input
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        type="email"
-                        name="email"
-                        id="email"
-                        placeholder="Enter your email"
-                        className="w-full p-2 rounded-md border border-pink-300 mt-1 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent"
-                        required
-                    />
-                </div>
-
-                <label htmlFor="password" className="text-lg font-semibold text-pink-600 mt-2">Password:</label>
-
-                <input
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    type="password"
-                    name="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    className="w-full p-2 rounded-md border border-pink-300 mt-1 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent"
-                    required
-                />
-
-                <label htmlFor="confirmPassword" className="text-lg font-semibold text-pink-600 mt-2">Confirm Password:</label>
-
-                <input
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    type="password"
-                    name="confirmPassword"
-                    id="confirmPassword"
-                    placeholder="Confirm your password"
-                    className="w-full p-2 rounded-md border border-pink-300 mt-1 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent"
-                    required
-                />
-
-                {message && (
-                    <p className="text-sm text-red-500 mt-2 text-center">
-                        {message}
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+                        Create Your Account
                     </p>
-                )}
 
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="bg-pink-500 text-white font-semibold py-2 px-4 rounded-md mt-4 hover:bg-pink-600 transition-colors"
-                >
-                    {loading ? "Creating Account..." : "Sign Up"}
-                </button>
+                    <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
+                        Join ʟᴀʏᴏ(ꪜ)ᴇʀ⁷
+                    </h1>
 
-                <div className="flex items-center justify-center w-full mt-4">
-                    <hr className="w-full border-pink-300" />
-                    <span className="px-4 text-pink-600 font-semibold">or</span>
-                    <hr className="w-full border-pink-300" />
+                    <p className="mt-3 text-sm text-gray-500">
+                        Create an account and make every day a little more stylish.
+                    </p>
                 </div>
 
-                <button
-                    type="button"
-                    disabled
-                    className="bg-white text-pink-500 font-semibold py-2 px-4 rounded-md mt-4 border border-pink-300 hover:bg-pink-100 transition-colors opacity-60 cursor-not-allowed"
+                <form
+                    onSubmit={handleSubmit}
+                    className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8"
                 >
-                    Continue With Google
-                </button>
 
-                <p className="text-sm text-gray-600 mt-2 flex items-center justify-center">
-                    Already have an account?
-                    <Link to="/login" className="text-pink-500 hover:underline">Log in</Link>
+                    <div className="space-y-5">
+
+                        <div>
+                            <label
+                                htmlFor="fullName"
+                                className="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Full Name
+                            </label>
+
+                            <div className="relative">
+                                <User
+                                    size={18}
+                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                />
+
+                                <input
+                                    value={fullName}
+                                    onChange={(e) => setFullName(e.target.value)}
+                                    type="text"
+                                    name="fullName"
+                                    id="fullName"
+                                    placeholder="Enter your full name"
+                                    autoComplete="name"
+                                    className="w-full rounded-lg border border-gray-200 bg-gray-50 py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="email"
+                                className="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Email Address
+                            </label>
+
+                            <div className="relative">
+                                <Mail
+                                    size={18}
+                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                />
+
+                                <input
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    type="email"
+                                    name="email"
+                                    id="email"
+                                    placeholder="Enter your email"
+                                    autoComplete="email"
+                                    className="w-full rounded-lg border border-gray-200 bg-gray-50 py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="password"
+                                className="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Password
+                            </label>
+
+                            <div className="relative">
+                                <Lock
+                                    size={18}
+                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                />
+
+                                <input
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    type="password"
+                                    name="password"
+                                    id="password"
+                                    placeholder="Create a password"
+                                    autoComplete="new-password"
+                                    className="w-full rounded-lg border border-gray-200 bg-gray-50 py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                                    required
+                                />
+                            </div>
+                            <p className="mt-1.5 text-xs text-gray-400">
+                                Use at least 6 characters.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="confirmPassword"
+                                className="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Confirm Password
+                            </label>
+
+                            <div className="relative">
+                                <Lock
+                                    size={18}
+                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                />
+
+                                <input
+                                    value={confirmPassword}
+                                    onChange={(e) => setConfirmPassword(e.target.value)}
+                                    type="password"
+                                    name="confirmPassword"
+                                    id="confirmPassword"
+                                    placeholder="Enter your password again"
+                                    autoComplete="new-password"
+                                    className="w-full rounded-lg border border-gray-200 bg-gray-50 py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {message && (
+                        <p
+                            role="alert"
+                            className="mt-4 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-center text-sm text-red-600"
+                        >
+                            {message}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="mt-6 w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                        {loading ? "Creating Account..." : "Create Account"}
+                    </button>
+
+                    <div className="my-6 flex items-center gap-4">
+                        <hr className="flex-1 border-gray-200" />
+                        <span className="text-xs font-medium uppercase text-gray-400">
+                            or
+                        </span>
+                        <hr className="flex-1 border-gray-200" />
+                    </div>
+
+                    <button
+                        type="button"
+                        disabled
+                        className="flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-400 opacity-70"
+                    >
+                        Continue With Google
+                    </button>
+
+                    <p className="mt-6 text-center text-sm text-gray-500">
+                        Already have an account?{" "}
+                        <Link
+                            to="/login"
+                            className="font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                        >
+                            Log in
+                        </Link>
+                    </p>
+
+                </form>
+
+                <p className="mt-6 text-center text-xs text-gray-400">
+                    By creating an account, you agree to our store terms and policies.
                 </p>
 
-            </form>
-        </div>
+            </div>
+        </main>
     );
 }
 

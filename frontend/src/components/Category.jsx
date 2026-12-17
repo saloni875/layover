@@ -1,58 +1,69 @@
 import CategoryItem from "./CategoryItem";
 
 function Category() {
-
     const categories = [
         {
-            href: "phone-charm",
-            name: "Phone Charm",
-            imageUrl: "phone-charm.jpeg",
+            href: "jewelry",
+            name: "Jewellery",
+            imageUrl: "https://www.romanosjewellers.com.au/cdn/shop/collections/gold-jewellery-4899175.jpg?v=1778839374",
         },
         {
             href: "hair-accessories",
             name: "Hair Accessories",
-            imageUrl: "hair-accessories.jpeg",
+            imageUrl: "https://millo.com/cdn/shop/collections/Screenshot_2024-08-07_at_11.18.29_AM.png?v=1723043937",
         },
         {
-            href: "jewelry",
-            name: "Jewelry",
-            imageUrl: "img.png",
+            href: "crochet",
+            name: "Crochet",
+            imageUrl: "https://files.azoo.co/generate/1345/2500x1800%3Ajpg/67fe100a815e6/gehaekeltes-kuscheltier-bluemchen-bluemi-3.webp",
         },
         {
-            href: "clutches",
-            name: "Clutches",
-            imageUrl: "clutches.jpeg",
+            href: "keychains",
+            name: "Keychains",
+            imageUrl: "https://i.etsystatic.com/64689730/r/il/82328f/7733593274/il_1140xN.7733593274_odbs.jpg",
         },
         {
-            href: "handmade",
-            name: "Handmade",
-            imageUrl: "https://images.unsplash.com/photo-1741980983723-09c2051e8b1e?crop=entropy&cs=srgb&fm=jpg&q=85&w=600",
+            href: "photocards",
+            name: "Photocards",
+            imageUrl: "https://lilakshop.com/cdn/shop/files/IMG_4571.jpg?v=1692695722",
         },
         {
-            href: "gifts",
-            name: "Gifts",
-            imageUrl: "https://images.unsplash.com/photo-1592903297149-37fb25202dfa?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+            href: "others",
+            name: "Others",
+            imageUrl: "https://paperwrld.com/cdn/shop/articles/ChatGPT_Image_13_mag_2025_13_06_53.png?v=1747134452&width=1500",
         },
-    ]
+    ];
 
     return (
-        <>
+        <section className="w-full bg-white px-3 py-10 sm:px-6">
+            {/* Section Heading */}
+            <div className="mb-7 text-center">
+                <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+                    Find Your Favourites
+                </p>
 
-          <p className="text-2xl font-bold text-center mt-4 text-pink-400 mt-4" style={{ fontFamily: "Dancing Script, cursive" }}>Handmade & affordable - Find Your New Favourite Things</p>
+                <h2 className="text-3xl font-['Playfair_Display']  font-bold text-[#111827] sm:text-4xl">
+                    Shop By Category
+                </h2>
 
-          <h2 className="text-3xl font-bold text-center font-['Playfair_Display']">Shop By Category</h2>
+                <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#6B7280]">
+                    Explore our collections and find something special.
+                </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-2 sm:gap-6 p-2">
-            {categories.map(category => (
-                <CategoryItem 
-                    category={category}
-                    key={category.name}
-                />
-            ))}
-        </div>
+                <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-[#2563EB]" />
+            </div>
 
-        </>
-    )
+            {/* Category Grid */}
+            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:gap-6">
+                {categories.map((category) => (
+                    <CategoryItem
+                        category={category}
+                        key={category.href}
+                    />
+                ))}
+            </div>
+        </section>
+    );
 }
 
 export default Category;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Heart } from "lucide-react";
 import api from "../api";
 
 function AnnouncementBar() {
@@ -28,15 +29,23 @@ function AnnouncementBar() {
     }
 
     return (
-        <>
-            <div className=" block lg:hidden w-full mx-auto bg-gradient-to-r from-pink-300 via-pink-50 to-pink-300 px-4 py-3 text-center font-bold text-gray-800 mt-20 ">
-                {announcement}
-            </div>
+        <div className="mt-[76px] w-full">
+            <div className="mx-auto flex w-full items-center justify-center gap-2 border-b border-[#1D4ED8] bg-[#2563EB] px-4 py-3 text-center text-sm font-medium tracking-wide text-white shadow-sm sm:text-base lg:w-[85%] lg:rounded-b-lg">
+                <Heart
+                    size={17}
+                    strokeWidth={2}
+                    className="shrink-0 fill-white text-white"
+                />
 
-            <div className=" hidden lg:block w-[80%] mx-auto bg-gradient-to-r from-pink-200 via-pink-50 to-pink-200 px-4 py-3 text-center font-bold font-serif text-gray-900 mt-20 ">
-                {announcement}
+                <span>{announcement}</span>
+
+                <Heart
+                    size={17}
+                    strokeWidth={2}
+                    className="shrink-0 fill-white text-white"
+                />
+            </div>
         </div>
-        </>
     );
 }
 

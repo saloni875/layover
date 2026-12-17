@@ -1,57 +1,85 @@
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
-function ProductCard({ id, name, price, image, wishlistItems = [], toggleWishlist }) {
+import { Heart, ArrowUpRight } from "lucide-react";
 
-    const isInWishlist = wishlistItems.some((item) => item.id === id);
+function ProductCard({
+    id,
+    name,
+    price,
+    image,
+    wishlistItems = [],
+    toggleWishlist,
+}) {
+    const isInWishlist = wishlistItems.some(
+        (item) => item.id === id
+    );
+
     return (
-
-        <>
-
-
-            <div className="w-full h-full bg-white rounded-2xl flex flex-col overflow-hidden p-2">
-                <div className="w-full aspect-square shrink-0 bg-pink-100 rounded-xl relative overflow-hidden">
+        <article className="group flex h-full flex-col">
+            {/* Product Image */}
+            <div className="relative aspect-square w-full overflow-hidden bg-[#F3F6FB]">
+                <Link to={`/product/${id}`} className="block h-full w-full">
                     <img
                         src={image}
                         alt={name}
-                        className="absolute inset-0 w-full h-full rounded-xl object-cover"
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
+                </Link>
 
-                    <button
-                        onClick={() => toggleWishlist({ id, name, price, image })}
-                        className="absolute top-3 right-3 bg-white rounded-full p-2 shadow-md hover:scale-110 transition"
-                        aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
-                    >
-                        <Heart
-                            size={22}
-                            className={isInWishlist ? "text-pink-600 fill-pink-600" : "text-gray-700"}
-                            fill={isInWishlist ? "currentColor" : "none"}
-                        />
-                    </button>
-                </div>
+                {/* Wishlist */}
+                <button
+                    type="button"
+                    onClick={() =>
+                        toggleWishlist({ id, name, price, image })
+                    }
+                    className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-110"
+                    aria-label={
+                        isInWishlist
+                            ? "Remove from wishlist"
+                            : "Add to wishlist"
+                    }
+                >
+                    <Heart
+                        size={20}
+                        strokeWidth={2}
+                        className={
+                            isInWishlist
+                                ? "fill-[#2563EB] text-[#2563EB]"
+                                : "text-[#374151]"
+                        }
+                    />
+                </button>
 
-                <p className="text-[1.2rem] sm:text-2xl font-bold text-center text-black-500 font-['Playfair_Display'] min-h-[3.5rem] flex items-center justify-center">
-                    {name}
-                </p>
-                <p className="text-[1rem] font-bold text-center text-pink-500 font-['Playfair_Display']">{price.toFixed(2)}</p>
-
-                <div className="flex flex-col gap-2 mt-3">
-                    {/* <Link to="/cart">
-                        <button className="w-full rounded-xl bg-pink-500 text-white py-1 px-2 font-semibold hover:bg-pink-600 transition">
-                            Add To Cart
-                        </button>
-                    </Link> */}
-
-                    <Link to={`/product/${id}`}>
-                        <button className="w-full rounded-xl border bg-pink-500 text-white py-1 px-2 font-semibold hover:bg-pink-700 transition">
-                            See More...
-                        </button>
-                    </Link>
-                </div>
+                {/* View Product */}
+                <Link
+                    to={`/product/${id}`}
+                    aria-label={`View ${name}`}
+                    className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white text-[#111827] opacity-0 shadow-md transition-all duration-300 hover:bg-[#2563EB] hover:text-white group-hover:translate-y-0 group-hover:opacity-100"
+                >
+                    <ArrowUpRight size={20} />
+                </Link>
             </div>
 
+            {/* Product Information */}
+            <div className="flex flex-1 flex-col pt-4">
+                <Link to={`/product/${id}`}>
+                    <h3 className="line-clamp-2 min-h-12 text-left text-sm font-semibold leading-6 text-[#111827] transition-colors hover:text-[#2563EB] sm:text-base">
+                        {name}
+                    </h3>
+                </Link>
 
+                <p className="mt-1 text-left text-base font-bold text-[#111827]">
+                    ₹{Number(price || 0).toFixed(2)}
+                </p>
 
-        </>
+                <Link
+                    to={`/product/${id}`}
+                    className="mt-4 flex w-full items-center justify-center rounded-md bg-[#2563EB] px-3 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#1D4ED8]"
+                >
+                    View Product
+                </Link>
+            </div>
+        </article>
     );
 }
 

@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Copy, Upload, CheckCircle, ArrowLeft } from "lucide-react";
+import {
+    Copy,
+    Upload,
+    CheckCircle,
+    ArrowLeft,
+    ShieldCheck,
+    CreditCard
+} from "lucide-react";
 import api from "../api";
 
 function Payment() {
@@ -89,8 +96,13 @@ function Payment() {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
-                Loading payment details...
+            <div className="flex min-h-screen items-center justify-center bg-[#F8FAFF] px-4">
+                <div className="text-center">
+                    <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" />
+                    <p className="text-sm font-medium text-blue-600">
+                        Loading payment details...
+                    </p>
+                </div>
             </div>
         );
     }
@@ -99,184 +111,248 @@ function Payment() {
 
     if (success || order.paymentStatus === "submitted") {
         return (
-            <div className="min-h-screen bg-pink-50/40 px-4 py-16">
-                <div className="max-w-lg mx-auto bg-white rounded-2xl shadow-sm p-8 text-center">
-                    <CheckCircle
-                        size={55}
-                        className="mx-auto text-green-600 mb-4"
-                    />
+            <main className="flex min-h-screen items-center justify-center bg-[#F8FAFF] px-4 py-16">
+                <div className="w-full max-w-lg border border-blue-100 bg-white p-8 text-center shadow-sm sm:p-10">
 
-                    <h1 className="text-2xl font-semibold text-gray-800">
+                    <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-50">
+                        <CheckCircle size={36} className="text-green-600" />
+                    </div>
+
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-blue-600">
+                        Payment Verification
+                    </p>
+
+                    <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
                         Payment Submitted!
                     </h1>
 
-                    <p className="text-gray-500 mt-3">
+                    <p className="mt-4 text-sm leading-7 text-gray-500">
                         Your payment screenshot has been submitted.
                         Our team will verify your payment.
                     </p>
 
-                    <p className="mt-5 text-sm text-gray-500">
-                        Order Number
-                    </p>
+                    <div className="mt-7 border border-blue-100 bg-[#F8FAFF] p-5">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                            Order Number
+                        </p>
 
-                    <p className="font-semibold text-gray-800">
-                        {order.orderNumber}
-                    </p>
+                        <p className="mt-2 font-bold text-gray-900">
+                            {order.orderNumber}
+                        </p>
+                    </div>
 
                     <button
                         onClick={() => navigate("/")}
-                        className="mt-7 bg-pink-500 hover:bg-pink-600 text-white px-7 py-3 m-4 p-4 rounded-lg font-medium"
+                        className="mt-8 w-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700"
                     >
                         Continue Shopping
                     </button>
+
+                    <button
+                        onClick={() => navigate("/my-orders")}
+                        className="mt-3 w-full border border-blue-200 px-6 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                    >
+                        View My Orders
+                    </button>
                 </div>
-            </div>
+            </main>
         );
     }
 
     return (
-        <div className="min-h-screen bg-pink-50/40 px-4 py-12 mt-8">
-            <div className="max-w-2xl mx-auto">
+        <main className="min-h-screen bg-[#F8FAFF] px-4 pb-16 pt-28 sm:px-6">
+            <div className="mx-auto max-w-2xl">
 
+                {/* Back Button */}
                 <button
                     onClick={() => navigate("/")}
-                    className="flex items-center gap-2 text-gray-600 mb-6 hover:text-pink-600"
+                    className="mb-7 flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-blue-600"
                 >
                     <ArrowLeft size={18} />
                     Back to Shopping
                 </button>
 
-                <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+                <div className="border border-blue-100 bg-white shadow-sm">
 
-                    <h1 className="text-2xl font-semibold text-gray-800 text-center">
-                        Complete Your Payment
-                    </h1>
-
-                    <p className="text-gray-500 text-center mt-2 text-sm">
-                        Order {order.orderNumber}
-                    </p>
-
-                    <div className="bg-pink-50 rounded-xl p-5 text-center mt-7">
-                        <p className="text-gray-600 text-sm">
-                            Amount to Pay
-                        </p>
-
-                        <h2 className="text-3xl font-bold text-pink-600 mt-2">
-                            ₹{Number(order.totalAmount).toFixed(2)}
-                        </h2>
-                    </div>
-
-                    <div className="mt-7 text-center">
-                        <h2 className="font-semibold text-gray-800">
-                            Pay using UPI
-                        </h2>
-
-                        {paymentDetails.qrCodeUrl ? (
-                            <img
-                                src={paymentDetails.qrCodeUrl}
-                                alt="ShopWithSamy UPI QR Code"
-                                className="w-56 h-56 object-contain mx-auto mt-4 border rounded-xl p-2"
-                            />
-                        ) : (
-                            <p className="text-red-500 text-sm mt-4">
-                                QR code is not configured yet.
-                            </p>
-                        )}
-
-                        <p className="text-gray-500 text-sm mt-4">
-                            Receiver: {paymentDetails.receiverName}
-                        </p>
-
-                        <div className="flex items-center justify-between gap-3 border rounded-lg p-3 mt-4">
-                            <span className="text-sm text-gray-700 break-all">
-                                {paymentDetails.upiId || "UPI ID not configured"}
-                            </span>
-
-                            <button
-                                type="button"
-                                onClick={handleCopy}
-                                disabled={!paymentDetails.upiId}
-                                className="text-pink-600 flex items-center gap-1 text-sm shrink-0"
-                            >
-                                <Copy size={16} />
-                                Copy
-                            </button>
+                    {/* Header */}
+                    <div className="border-b border-blue-100 px-6 py-7 text-center sm:px-9">
+                        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-blue-50 text-blue-600">
+                            <CreditCard size={23} />
                         </div>
+
+                        <p className="text-xs font-semibold uppercase tracking-[2px] text-blue-600">
+                            Secure Checkout
+                        </p>
+
+                        <h1 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl">
+                            Complete Your Payment
+                        </h1>
+
+                        <p className="mt-2 text-sm text-gray-500">
+                            Order {order.orderNumber}
+                        </p>
                     </div>
 
-                    <form
-                        onSubmit={handleSubmitPayment}
-                        className="mt-8 space-y-5"
-                    >
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Payment Screenshot *
-                            </label>
+                    <div className="p-6 sm:p-9">
 
-                            <label className="border-2 border-dashed border-pink-200 rounded-xl p-6 flex flex-col items-center cursor-pointer hover:bg-pink-50">
-                                <Upload className="text-pink-500 mb-2" size={28} />
+                        {/* Amount */}
+                        <div className="bg-[#EFF6FF] p-6 text-center">
+                            <p className="text-sm font-medium text-gray-600">
+                                Amount to Pay
+                            </p>
 
-                                <span className="text-sm text-gray-600 text-center">
-                                    {screenshot
-                                        ? screenshot.name
-                                        : "Choose your payment screenshot"}
+                            <h2 className="mt-2 text-3xl font-bold text-blue-700">
+                                ₹{Number(order.totalAmount).toFixed(2)}
+                            </h2>
+                        </div>
+
+                        {/* UPI Payment */}
+                        <div className="mt-9 text-center">
+                            <h2 className="text-lg font-bold text-gray-900">
+                                Pay Using UPI
+                            </h2>
+
+                            <p className="mt-2 text-sm text-gray-500">
+                                Scan the QR code using your UPI app.
+                            </p>
+
+                            {paymentDetails.qrCodeUrl ? (
+                                <div className="mx-auto mt-5 flex h-60 w-60 items-center justify-center border border-blue-100 bg-white p-3">
+                                    <img
+                                        src={paymentDetails.qrCodeUrl}
+                                        alt="UPI QR Code"
+                                        className="h-full w-full object-contain"
+                                    />
+                                </div>
+                            ) : (
+                                <p className="mt-5 border border-red-100 bg-red-50 p-4 text-sm text-red-600">
+                                    QR code is not configured yet.
+                                </p>
+                            )}
+
+                            <p className="mt-5 text-sm text-gray-500">
+                                Receiver:{" "}
+                                <span className="font-semibold text-gray-800">
+                                    {paymentDetails.receiverName}
+                                </span>
+                            </p>
+
+                            {/* UPI ID */}
+                            <div className="mt-4 flex items-center justify-between gap-3 border border-blue-100 bg-[#F8FAFF] p-3">
+                                <span className="break-all text-left text-sm text-gray-700">
+                                    {paymentDetails.upiId || "UPI ID not configured"}
                                 </span>
 
-                                <span className="text-xs text-gray-400 mt-2">
-                                    JPG, PNG or WebP · Maximum 5 MB
-                                </span>
+                                <button
+                                    type="button"
+                                    onClick={handleCopy}
+                                    disabled={!paymentDetails.upiId}
+                                    className="flex flex-none items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-40"
+                                >
+                                    <Copy size={16} />
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Payment Proof Form */}
+                        <form
+                            onSubmit={handleSubmitPayment}
+                            className="mt-9 space-y-6 border-t border-gray-100 pt-8"
+                        >
+                            <div>
+                                <h2 className="text-lg font-bold text-gray-900">
+                                    Submit Payment Proof
+                                </h2>
+
+                                <p className="mt-2 text-sm text-gray-500">
+                                    Upload a screenshot of your successful payment.
+                                </p>
+                            </div>
+
+                            {/* Screenshot */}
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Payment Screenshot *
+                                </label>
+
+                                <label className="flex cursor-pointer flex-col items-center border-2 border-dashed border-blue-200 bg-[#F8FAFF] px-5 py-8 transition hover:border-blue-400 hover:bg-blue-50">
+                                    <div className="mb-3 flex h-12 w-12 items-center justify-center bg-blue-100 text-blue-600">
+                                        <Upload size={23} />
+                                    </div>
+
+                                    <span className="text-center text-sm font-medium text-gray-700">
+                                        {screenshot
+                                            ? screenshot.name
+                                            : "Choose your payment screenshot"}
+                                    </span>
+
+                                    <span className="mt-2 text-xs text-gray-400">
+                                        JPG, PNG or WebP · Maximum 5 MB
+                                    </span>
+
+                                    <input
+                                        type="file"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        className="hidden"
+                                        onChange={(e) => {
+                                            const file = e.target.files?.[0];
+
+                                            if (!file) return;
+
+                                            if (file.size > 5 * 1024 * 1024) {
+                                                alert("Image must be under 5 MB.");
+                                                e.target.value = "";
+                                                return;
+                                            }
+
+                                            setScreenshot(file);
+                                        }}
+                                    />
+                                </label>
+                            </div>
+
+                            {/* Transaction ID */}
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    Transaction ID / UTR
+                                    <span className="ml-1 font-normal text-gray-400">
+                                        (Optional)
+                                    </span>
+                                </label>
 
                                 <input
-                                    type="file"
-                                    accept="image/jpeg,image/png,image/webp"
-                                    className="hidden"
-                                    onChange={(e) => {
-                                        const file = e.target.files?.[0];
-
-                                        if (!file) return;
-
-                                        if (file.size > 5 * 1024 * 1024) {
-                                            alert("Image must be under 5 MB.");
-                                            e.target.value = "";
-                                            return;
-                                        }
-
-                                        setScreenshot(file);
-                                    }}
+                                    type="text"
+                                    value={transactionId}
+                                    onChange={(e) =>
+                                        setTransactionId(e.target.value)
+                                    }
+                                    placeholder="Enter your UPI transaction ID"
+                                    className="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                 />
-                            </label>
-                        </div>
+                            </div>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Transaction ID / UTR (Optional)
-                            </label>
+                            {/* Submit */}
+                            <button
+                                type="submit"
+                                disabled={submitting || !screenshot}
+                                className="flex w-full items-center justify-center bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {submitting
+                                    ? "Submitting Payment..."
+                                    : "Submit Payment Proof"}
+                            </button>
 
-                            <input
-                                type="text"
-                                value={transactionId}
-                                onChange={(e) =>
-                                    setTransactionId(e.target.value)
-                                }
-                                placeholder="Enter your UPI transaction ID"
-                                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-pink-400"
-                            />
-                        </div>
+                            <div className="flex items-center justify-center gap-2 text-xs text-gray-400">
+                                <ShieldCheck size={15} className="text-blue-600" />
+                                Your payment proof will be sent for verification.
+                            </div>
+                        </form>
 
-                        <button
-                            type="submit"
-                            disabled={submitting}
-                            className="w-full bg-pink-500 hover:bg-pink-600 disabled:opacity-60 text-white font-medium py-3 rounded-full"
-                        >
-                            {submitting
-                                ? "Submitting..."
-                                : "Submit Payment Proof"}
-                        </button>
-
-                    </form>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
     );
 }
 

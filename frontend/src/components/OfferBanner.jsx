@@ -28,18 +28,16 @@ function OfferBanner() {
     }
 
     return (
-        <div className="mt-6 w-full overflow-hidden bg-pink-600 py-3 text-white">
-            <div className="flex w-max animate-marquee ">
-
-                {Array.from({ length: 7 }).map((_, index) => (
+        <div className="mt-6 w-full overflow-hidden bg-[#2563EB] py-3 text-white">
+            <div className="flex w-max animate-marquee">
+                {Array.from({ length: 10 }).map((_, index) => (
                     <span
                         key={index}
-                        className="mx-8 whitespace-nowrap"
+                        className="mx-8 whitespace-nowrap font-medium tracking-wide"
                     >
-                        🤍 {offerText} 🤍
+                         {offerText} 
                     </span>
                 ))}
-
             </div>
         </div>
     );

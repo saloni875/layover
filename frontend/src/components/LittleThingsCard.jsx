@@ -1,30 +1,21 @@
-function LittleThingsCard ({icon:Icon, text, title}){
+// function LittleThingsCard({ icon: Icon, text, title }) {
+//     return (
+//         <div className="group h-full rounded-2xl border border-[#E5E7EB] bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-md">
 
-    return(
+//             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DBEAFE] text-[#2563EB] transition-colors duration-300 group-hover:bg-[#2563EB] group-hover:text-white">
+//                 <Icon size={26} strokeWidth={1.8} />
+//             </div>
 
-        <>
-       <div className="w-full max-w-sm bg-white rounded-2xl shadow-md mt-3 overflow-hidden">
-    <div className="p-6">
+//             <h3 className="text-lg font-bold text-[#111827]">
+//                 {title}
+//             </h3>
 
-        <div className="flex justify-center items-center rounded-full bg-pink-200 w-10 h-10 text-black">
-            <Icon />
-        </div>
+//             <p className="mt-3 text-sm leading-6 text-[#6B7280]">
+//                 {text}
+//             </p>
 
-        <p className="text-2xl font-bold text-center font-['Playfair_Display']">
-            {title}
-        </p>
+//         </div>
+//     );
+// }
 
-        <p
-            className="text-xl font-bold text-center mt-4 text-pink-400"
-            style={{ fontFamily: "Dancing Script, cursive" }}
-        >
-            {text}
-        </p>
-
-    </div>
-</div>
-        
-        </>
-    );
-}
-export default LittleThingsCard;
+// export default LittleThingsCard;
