@@ -29,8 +29,8 @@ function AnnouncementBar() {
     }
 
     return (
-        <div className="mt-[76px] w-full">
-            <div className="mx-auto flex w-full items-center justify-center gap-2 border-b border-[#1D4ED8] bg-[#2563EB] px-4 py-3 text-center text-sm font-medium tracking-wide text-white shadow-sm sm:text-base lg:w-[85%] lg:rounded-b-lg">
+        <div className="mt-[76px] w-full ">
+            <div className="mx-auto flex w-full mt-22 items-center justify-center gap-2 border-b border-[#1D4ED8] bg-[#2563EB] px-4 py-3 text-center text-sm font-medium tracking-wide text-white shadow-sm sm:text-base lg:w-[85%] lg:rounded-b-lg">
                 <Heart
                     size={17}
                     strokeWidth={2}

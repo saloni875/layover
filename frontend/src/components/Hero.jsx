@@ -77,7 +77,7 @@ function Hero() {
             <div className="absolute inset-0 flex items-center">
                 <div className="w-full px-7 sm:px-12 md:px-20 lg:px-28">
                     <div className="max-w-xl text-white">
-                        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#BFDBFE] sm:text-base">
+                        <p className="mb-1 text-sm font-semibold uppercase tracking-[0.25em] text-[#BFDBFE] sm:text-base">
                             Style Your Everyday
                         </p>
 
